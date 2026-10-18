@@ -7,7 +7,7 @@ link: "https://play.causalblocks.com"
 cover: "../../assets/uploads/2026/10/causal-blocks-cover.jpg"
 banner: "../../assets/uploads/2026/10/causal-blocks-banner.jpg"
 card:
-  role: "Self-initiated · Claude Code, DoWhy, JavaScript, learning design"
+  role: "Claude Code, DoWhy, JavaScript"
   problem: "Everyone learns that correlation isn't causation. Almost nobody learns what to do instead."
   action: "I built a game that teaches causal inference from age 12: a coding agent writes the code, and I design the learning by playtesting every level."
   outcome: "With the engine, characters and curriculum settled, a new level now takes minutes to generate, so the real work is playtesting."

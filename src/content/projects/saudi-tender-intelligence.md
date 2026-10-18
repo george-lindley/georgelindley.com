@@ -6,7 +6,7 @@ categories: ["Analytics","AI"]
 cover: "../../assets/uploads/2026/10/tender-matches.jpg"
 banner: "../../assets/uploads/2026/10/tender-matches-banner.jpg"
 card:
-  role: "Self-initiated · Python, OpenAI, Qdrant, neural recommender"
+  role: "Python, OpenAI, Qdrant, neural recommender"
   problem: "Saudi Arabia publishes about 100 government tenders a day, in Arabic, and the education ones are easy to miss."
   action: "I built a tool that scores each new tender with a neural-network recommender and estimates its value, likely competitors and compliance risk."
   outcome: "Its scored shortlists inform my work at Pearson, from tender links for colleagues to briefings on the KSA market."
