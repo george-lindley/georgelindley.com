@@ -1,80 +1,83 @@
 ---
-title: "Causal Blocks: Interactive Causal Inference"
-description: "An interactive tool for learning causal inference: drag data onto a canvas, draw causal arrows, and watch the DoWhy estimate update."
+title: "Causal Blocks: A Causal Inference Game, Built with AI and Shaped by Playtesting"
+description: "A game that teaches causal inference from age 12, built with a coding agent and designed through playtesting. A set of AI skills now turns a new dataset into a playable level in minutes."
 pubDate: 2026-09-29
-categories: ["Analytics","Data Visualisation"]
-link: "https://causalblocks.com"
-cover: "../../assets/uploads/2026/09/causal-blocks-cover.jpg"
+categories: ["AI","Analytics","Education"]
+link: "https://play.causalblocks.com"
+cover: "../../assets/uploads/2026/10/causal-blocks-cover.jpg"
+banner: "../../assets/uploads/2026/10/causal-blocks-banner.jpg"
 card:
-  role: "Designer & developer · Python, DoWhy, JavaScript"
-  problem: "Causal reasoning is powerful but hard to explain to anyone who isn't a specialist."
-  action: "Causal Blocks lets people draw a causal graph over real UK education data and watch the estimate update with every arrow."
-  outcome: "It shows why the naive reading of \"small towns score better\" is wrong."
+  role: "Self-initiated · Claude Code, DoWhy, JavaScript, learning design"
+  problem: "Everyone learns that correlation isn't causation. Almost nobody learns what to do instead."
+  action: "I built a game that teaches causal inference from age 12: a coding agent writes the code, and I design the learning by playtesting every level."
+  outcome: "With the engine, characters and curriculum settled, a new level now takes minutes to generate, so the real work is playtesting."
 ---
 
 ## Solution Overview
 
-"Correlation is not causation" is one of the first things anyone learns about data. But then we're not taught what to do instead. Most statistics and analytics courses teach estimation in depth, then leave students with a rule of thumb: when in doubt, control for more variables. That rule can quietly change the question being answered, or create bias that wasn't there.
+"Correlation is not causation" is one of the first things anyone learns about data. What to do instead usually isn't taught at all. Most analytics courses teach estimation in depth, then leave students with a rule of thumb: when in doubt, control for more variables. That rule can quietly change the question being answered, or create bias that wasn't there.
 
-Causal Blocks is an interactive tool for learning causal inference by doing it. Students drag data columns onto a canvas as blocks, draw arrows for what they believe causes what, and watch an estimate from DoWhy, the open-source causal inference library started at Microsoft, update with every arrow. No Python required. Each block is coloured by the role the graph gives it: confounder, mediator, collider or instrument. The graph explains itself.
+Causal Blocks is a game that teaches the alternative, causal inference, to anyone aged 12 and up. Every case starts with a claim that one thing causes another. Players draw a map of what they think is going on, test it on the data, and catch the characters who make fake links. Those characters are the causal roles, given personalities: Mr Confounder, a puppet master who pulls two strings at once; Ms Mediator, who carries the message from cause to effect; Mr Bouncer, who decides who gets into the data. Players collect them in a casebook and start spotting them in their own lives.
 
-[![Screenshot of the Causal Blocks demo: a causal graph of region, town size, deprivation and coastal location feeding an education score, beside a panel reporting a total effect of −0.70 for larger towns.](../../assets/uploads/2026/09/demo.png)](https://causalblocks.com)
+The curriculum runs to 28 cases across four tracks, from made-up puzzle worlds where the right answer is known to real research data. Nine are playable today.
 
-## What's New
+[![The Causal Blocks learning journey: four tracks from Easy to Expert, a casebook of characters to collect, and the first cases of the Easy track.](../../assets/uploads/2026/10/causal-blocks-journey.jpg)](https://play.causalblocks.com)
 
-Causal graphs are not my invention. Directed acyclic graphs (DAGs) are the standard language of causal inference, formalised by Judea Pearl, and good tools already exist on both sides. [DAGitty](https://www.dagitty.net/) lets you draw a DAG and tells you what to control for. [DoWhy](https://www.pywhy.org/dowhy/) estimates causal effects from data and tests them, but you have to write Python to use it.
+## How It Was Built
 
-What Causal Blocks adds is the bridge between the two, in a form built for learning:
+The whole game is written by a coding agent (Claude Code, running Opus 5.5). I don't write the code. I decide what gets built and in what order, and I play every version. The order was deliberate: settle what is expensive to change first, then automate what is cheap to repeat.
 
--   **Drawing and estimating in one place.** The blocks you draw become the graph DoWhy uses, so every arrow you add or remove changes the estimate in front of you, with no code to write.
--   **Blocks that show their role.** Each block's colour comes from where it sits in the graph, so a confounder, a mediator and a collider look different the moment you draw them, and the tool explains what that means for what to control for. In the game (see Future Development), the blocks go further and get personalities, so younger learners can recognise causal patterns by character.
--   **A fun learning environment.** Guided presets, deliberate "common mistake" modes and plain-English humorous coaching are designed for people meeting causal inference for the first time.
+1. **The interaction.** First, drawing a causal map had to feel good: dragging blocks, drawing arrows, seeing the estimate respond. Nothing else matters if that isn't fun.
+2. **The steps of a level.** With drawing working, each idea got its own screen: naming the role each block plays, then a separate screen for freezing (holding a variable fixed so you compare like with like). Before any of that, an introduction and a short animation turn the dataset into a real place in the player's mind. Each level ends with a concept-checking question: a short question that shows whether the idea landed, not just whether the answer was right.
+3. **Mini-games.** Short games between levels practise the main moves on made-up examples and keep the game from feeling samey.
+4. **Two reference levels.** I finished one medium level and then one expert level in full. The expert level settled the console: the data packet, the casebook and the controls every level shares.
+5. **The curriculum.** Then I mapped the whole game, idea by idea, to make sure everything I wanted to teach could be taught, in order, one new idea per level.
+
+In parallel, I had already reviewed 15 to 20 public datasets as Jupyter notebooks, each with candidate causal diagrams and DoWhy estimates, then matched them to the curriculum. Some are simplified to fewer variables so they stay playable.
+
+Both of those workflows are now Claude Code skills: one turns a new dataset into a reviewed notebook, the other turns a notebook and a curriculum slot into a level. Generating a level takes three or four minutes. Twenty or fifty more levels is a playtesting question, not a building one.
+
+## Where AI Helps, and Where It Doesn't
+
+The agent is very good at building. It can try an idea in minutes, and rebuild a screen as many times as it takes. A second model (Fable) reviews the curriculum, and its review shaped the version of the maths written for older players.
+
+What AI can't yet do well is pedagogy. It doesn't know what a 12-year-old doesn't know, so it skips steps, uses a word before it has been taught, and puts two new ideas on one screen. Early on, one level asked players to "freeze" a variable before the game had shown them what a fair comparison looks like, and a first-time player had no idea what to do. The fix wasn't code. It was a curriculum rule, "scaffold before jargon": players now compare look-alike twins before they ever hear the word "freeze". Rules like that are written into the curriculum the agent works from, so each lesson learned in play changes every level built afterwards.
+
+## The Playtesting Cycle
+
+Every level goes through the same cycle before it ships:
+
+1. **Generate.** The agent builds the level from its notebook and its slot in the curriculum.
+2. **Expert play-through.** I play it as the learning designer, bringing ten years of curriculum and course design. I look for jumps in difficulty, ambiguous wording, and places where the scaffolding runs out. The hard levels, like the ONS towns data, meant exploring the dataset with the agent: freezing different variables, watching the estimates move, and working out exactly what each character in the map was doing. I learned a great deal of causal inference this way.
+3. **Cold play-through.** Someone who has never met causal inference plays it without help. Wherever they get stuck is a gap in the design, not in the player.
+4. **Fold it back.** Fixes go into the level, and anything general goes into the curriculum and the skills, so the next level starts better.
+
+The cycle is getting faster. With a finished medium level and a finished hard level as models, new levels arrive with far less to fix. The next step is a small team of playtesters across ages and backgrounds, so each level is tested by more than one beginner before it ships.
+
+## The Analytics Underneath
+
+The game looks playful, but the numbers are real:
+
+-   **DoWhy in the browser.** DoWhy, the open-source causal inference library started at Microsoft, decides what a causal map says you must control for. Its rules were ported to JavaScript, and automated tests check the port against DoWhy itself on 600 randomly generated graphs.
+-   **Every answer worked out in advance.** Each level's estimates are computed ahead of time, so the game answers instantly and needs no server to do statistics.
+-   **Tests that check the teaching.** Every level is tested for fairness: the right map always wins comfortably, and every trap the level sets clearly loses, so random noise can never decide a level.
+-   **Built to scale.** Each level's content is served separately from the game code, so levels can later be put behind a login without touching the game.
+
+[![A Causal Blocks level on real ONS data: England's towns drawn as small, medium and large, beside a data packet listing 1,082 towns and five variables.](../../assets/uploads/2026/10/causal-blocks-towns-level.jpg)](https://play.causalblocks.com)
 
 ## Inspiration
 
-The project started with a dataset. In January 2024, [#TidyTuesday](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-01-23/readme.md), the weekly open-data project from the R community, republished the UK Office for National Statistics (ONS) data on educational attainment in English towns. It came with the ONS article [*Why do children and young people in smaller towns do better academically than those in larger towns?*](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/articles/whydochildrenandyoungpeopleinsmallertownsdobetteracademicallythanthoseinlargertowns/2023-07-25) (July 2023).
+The project started with a dataset. In July 2023 the ONS published [*Why do children and young people in smaller towns do better academically than those in larger towns?*](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/articles/whydochildrenandyoungpeopleinsmallertownsdobetteracademicallythanthoseinlargertowns/2023-07-25) The title asks a causal question; the article answers it with correlations. Drawing the causal map shows something else: the small-town advantage runs almost entirely through deprivation, and among equally deprived towns, larger ones come out ahead. That gap, between the question people want answered and the methods they are taught, is why I built Causal Blocks. The towns are now an expert level in the game.
 
-The title asks a causal question. The body of the article answers it with correlations. That gap, between the question people want answered and the methods they are taught, is what convinced me causal thinking needs to reach a much wider audience, and that the way to get it there is to make it something people can see and play with.
+## What's Next
 
-## The Demo: England's Small Towns
-
-The foundational example on the site uses the same ONS data on educational attainment across 1,082 English towns. The ONS reported that children in smaller towns do better at school. The demo shows three readings of the same data:
-
--   The correlation: small towns look better.
--   Controlling for everything: the sign flips, and large towns look better.
--   The causal graph: it explains why. The small-town advantage runs almost entirely through deprivation, and among equally deprived towns, larger ones come out ahead. This means the size of the town actually serves to mask the substantial effects of deprivation on education.
-
-Two red "common mistake" presets let students reproduce each wrong reading and see what went wrong.
-
-The demo runs on the towns dataset. Uploading your own CSV is in development: a proof of concept already runs the full DoWhy pipeline in the browser, with results identical to native Python, so no data has to leave the student's machine.
-
-## Analytics Approach
-
--   Precomputed causal estimates. Every combination of treatment, outcome and adjustment set across seven variables (960 in total) was run through DoWhy in advance, each with three refutation tests. The site answers instantly and needs no server.
--   Identification in the browser. DoWhy's rules for choosing what to adjust for were ported to JavaScript, covering both the total and the direct effect. Automated tests check the port against DoWhy itself on 600 randomly generated graphs.
--   Plain-English coaching. Each result comes with a headline sentence ("Larger towns score 0.70 points lower on education") and an explanation of what the graph did: which variables were adjusted for, which were left out, and why.
-
-## Who It's For
-
--   Students in statistics, analytics and data science, learning why the choice of controls matters.
--   Lecturers who want a live classroom example of confounding, mediation and collider bias.
--   Analysts who were taught to "control for everything" and want to see where that goes wrong.
-
-## System Architecture
-
-A static site hosted on GitHub Pages, with no backend. A Python build step runs DoWhy across every combination and writes the results to a small data file. In the browser, the graph logic picks the same adjustment set DoWhy would and looks the answer up. A companion Python library, causalblocks, derives variable roles from graph structure for use in notebooks, and has its own test suite.
-
-## Future Development
-
-The next step is a game that teaches causal thinking to middle schoolers, long before they meet a regression. Players explore small worlds where things happen for a reason (a crop fails, a town floods, a team starts winning) and work out why by drawing the arrows, testing a change, and seeing whether the world behaves the way their graph predicts.
-
-It is being built in two halves that shape each other. A coding agent builds the worlds and the game mechanics quickly enough to try an idea in a day. My side is the learning design: what a 12-year-old can reason about, how to sequence ideas from "this causes that" up to confounders and hidden common causes, and where to put the scaffolding so each level is a stretch but never a wall. Each playtest feeds both: what children struggle with changes the curriculum, and the curriculum decides what the agent builds next.
-
-It draws on the same thing as the rest of Causal Blocks: ten years of curriculum and course development, and a belief that causality is a way of thinking worth teaching early.
+-   **More levels.** Filling the remaining cases on the learning journey, at the pace playtesting allows.
+-   **A playtesting team**, as above.
+-   **The same characters, other subjects.** The cast is a way of teaching reasoning, not just statistics. The same approach could teach logical fallacies, chance and probability, or how to think about investing.
 
 ## Links
 
--   Live site: [causalblocks.com](https://causalblocks.com)
--   Data: [ONS, Educational attainment of young people in English towns](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/articles/whydochildrenandyoungpeopleinsmallertownsdobetteracademicallythanthoseinlargertowns/2023-07-25), via [#TidyTuesday, 23 January 2024](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-01-23/readme.md)
+-   Play the game: [play.causalblocks.com](https://play.causalblocks.com)
+-   Project site: [causalblocks.com](https://causalblocks.com)
 -   Essay: [Do small towns really educate children better?](/do-small-towns-really-provide-better-education-a-uk-detective-story/)
--   Source code: [github.com/george-lindley/causal-blocks](http://github.com/george-lindley/causal-blocks) (open source, MIT)
+-   Analysis and Python library: [github.com/george-lindley/causal-blocks](https://github.com/george-lindley/causal-blocks) (open source, MIT)
