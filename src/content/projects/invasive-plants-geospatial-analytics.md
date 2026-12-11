@@ -8,11 +8,13 @@ cover: "../../assets/uploads/2025/04/regulated-plants-cover.jpg"
 card:
   role: "Data consultant & developer · with UNU-INWEH and UC Davis"
   problem: "Invasive plant regulations were scattered across 106 jurisdictions, with no shared format."
-  action: "I centralised, cleaned and mapped them into one public database of 2,193 taxa, and built the web app."
+  action: "I put my analytics and development skills to a not-for-profit cause: centralising, cleaning and mapping them into one public database of 2,193 taxa, with its web app."
   outcome: "Hosted by United Nations University and presented at the Dresden Nexus Conference 2025."
 ---
 
 **Published with United Nations University (UNU-INWEH) and the UC Davis Department of Plant Sciences**, the Regulated Plants Database is a public reference catalogue of regulated invasive plants and noxious weeds: **2,193 taxa across 106 jurisdictions**. It is hosted at [regulatedplants.unu.edu](https://regulatedplants.unu.edu), featured in UNU's Sustainability Nexus AID Tools collection, and was presented at the Dresden Nexus Conference 2025.
+
+I took it on to put my analytics and development skills to a not-for-profit cause, as a free public resource.
 
 Across the world, governments publish lists of regulated plant species to protect ecosystems, agriculture, and biodiversity. However, these lists are scattered across agencies, jurisdictions, and formats, making it difficult to answer even basic analytical questions:
 

@@ -36,12 +36,12 @@ export const about = {
     {
       name: "Causal Blocks",
       href: "/project/causal-blocks-interactive-causal-inference/",
-      text: "a data analytics project that makes causal reasoning visual and intuitive, using UK education data as the case-in-point for applying this methodology.",
+      text: "a game that teaches causal inference from age 12, because telling cause from coincidence is a human skill that matters more as AI writes more of the answers.",
     },
     {
       name: "Regulated Plants Database",
       href: "/project/invasive-plants-geospatial-analytics/",
-      text: "a public reference database of regulated invasive plants, published with United Nations University (UNU-INWEH) and UC Davis. I handle the centralisation, cleaning, analysis and visualisation of the regulatory data.",
+      text: "a public reference database of regulated invasive plants, published with United Nations University (UNU-INWEH) and UC Davis. My analytics and development skills, put to a not-for-profit cause.",
     },
   ],
 } as const;
@@ -66,7 +66,7 @@ export const resume = {
       points: [
         "Lead commercial and growth strategy for KSA and Bahrain; have managed an account manager since 2022.",
         "Championed 3 new schools titles for the most lucrative segments (2 in 2027, 1 in 2028), with a new bundled-solutions offer.",
-        "Track Arabic-language education tenders with my own AI tool, sending colleagues the 2–3 a month worth acting on.",
+        "Inform KSA sales with tender intelligence I built: a neural-network recommender surfaces the 2–3 Arabic-language education tenders a month worth acting on, and my MSc analysis of five years of Saudi award data informs how we read competition and pricing before bidding.",
         "Act as solutions consultant in university technical decisions, such as LTI integration versus batch registration for digital learning platforms.",
         "Translate institutional and workforce needs into product positioning, pricing and go-to-market decisions with senior commercial, academic and product stakeholders.",
       ],
@@ -106,7 +106,7 @@ export const resume = {
       title: "MSc - Business Analytics",
       org: "Aston University",
       points: [
-        "Dissertation: Saudi Procurement Bid Intelligence, testing whether national procurement award data can support supplier bid decisions, and where the limits of that intelligence lie.",
+        "Dissertation: Business Intelligence from Public Tenders, testing whether national procurement award data can support supplier bid decisions, and where the limits of that intelligence lie.",
       ],
     },
     {
