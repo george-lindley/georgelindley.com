@@ -1,5 +1,5 @@
 ---
-title: "Regulated Plants: Geospatial Analytics"
+title: "Regulated Plants Database: Geospatial Analytics"
 description: "A public reference database of regulated invasive plants across 106 jurisdictions, published with United Nations University (UNU-INWEH) and UC Davis."
 pubDate: 2025-04-02
 categories: ["Analytics","Data Visualisation"]
