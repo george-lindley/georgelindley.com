@@ -1,5 +1,5 @@
 ---
-title: "Saudi Tender Intelligence: A Neural Network Recommender for Government Tenders"
+title: "A Neural Network That Finds the Tenders Worth Bidding For"
 description: "An AI project: a neural network recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
 pubDate: 2026-12-10
 categories: ["AI","Machine Learning","Neural Networks"]
@@ -18,7 +18,7 @@ Saudi government procurement runs through Etimad, the national tendering platfor
 
 The question is a recommendation problem: **for each supplier, rank the open tenders so the ones it would really bid on come first.** It is the same shape of problem as recommending videos or products, with tenders as the items and suppliers as the users.
 
-This sits alongside a separate piece of research, [Bid Intelligence from Public Data](/project/saudi-bid-intelligence/), which asks what a supplier can learn about a tender once it has found it.
+This sits alongside a separate piece of research, [Business Intelligence from Public Tenders](/project/saudi-bid-intelligence/), which asks what a supplier can learn about a tender once it has found it.
 
 ## Version 1: Semantic Matching
 

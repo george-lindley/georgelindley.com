@@ -1,5 +1,5 @@
 ---
-title: "Bid Intelligence from Public Data: What Five Years of Saudi Tenders Can Tell a Supplier"
+title: "Business Intelligence from Public Tenders: What Five Years of Awards Can Tell a Supplier"
 description: "What public award data can and can't tell a supplier before it bids, tested on 63,000 Saudi government tenders from 2021–2025: a useful check on price and competition, not a price to bid."
 pubDate: 2026-12-11
 categories: ["Data Analytics","Research"]
@@ -69,7 +69,7 @@ The test copies a supplier's real position. Models were trained on 2021–2024 a
 -   **Check rejection rates on similar tenders before buying documents.** With a third of bids now rejected, compliance is often a bigger risk than price.
 -   **Expect more competition than last year.** Plan on a field of 4 or more compliant bidders in a typical tender, and more in crowded categories.
 
-These are the checks I now run when reading KSA education tenders in my work at Pearson, and they shape the market picture I brief on. The ranking of which tenders to look at in the first place is a separate project: [Saudi Tender Intelligence](/project/saudi-tender-intelligence/).
+These are the checks I now run when reading KSA education tenders in my work at Pearson, and they shape the market picture I brief on. The ranking of which tenders to look at in the first place is a separate project: [A Neural Network for Finding Tenders](/project/saudi-tender-intelligence/).
 
 ## What It Can't Tell You
 

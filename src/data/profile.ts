@@ -24,12 +24,12 @@ export const about = {
   ],
   current: [
     {
-      name: "Saudi Tender Intelligence",
+      name: "A Neural Network for Finding Tenders",
       href: "/project/saudi-tender-intelligence/",
       text: "an AI project: a two-tower neural network that ranks new Saudi government tenders for each supplier, measured experiment by experiment against simple baselines. Its shortlists inform my work at Pearson.",
     },
     {
-      name: "Bid Intelligence from Public Data",
+      name: "Business Intelligence from Public Tenders",
       href: "/project/saudi-bid-intelligence/",
       text: "data analytics from my MSc research at Aston: what five years of Saudi award data (63,000 tenders) can and can't tell a supplier about competition and price before it bids.",
     },
