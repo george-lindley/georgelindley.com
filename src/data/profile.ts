@@ -56,7 +56,7 @@ export const resume = {
       org: "Pearson Middle East",
       points: [
         "KSA revenue grew 18% a year from 2018 to 2024, helped by Academic Progress, a regional title I championed.",
-        "Global titles don't sell in KSA, so I build the case for regional editions: market research, forecasts and the pitch to senior management, then the local guidelines, USP, sales strategy and distribution.",
+        "Build the case for regional editions where KSA needs more than a global title: market research, forecasts and the pitch to senior management, then the local guidelines, USP, sales strategy and distribution.",
       ],
     },
     {
