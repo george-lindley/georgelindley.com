@@ -1,55 +1,67 @@
 ---
-title: "Saudi Tender Intelligence: A Recommender for Public Education Tenders"
-description: "My own AI tool for Saudi government tenders: a neural-network recommender scores each new tender, with estimates of its value, competition and compliance risk. Built on my MSc research."
-pubDate: 2026-10-08
-categories: ["Analytics","AI"]
+title: "Saudi Tender Intelligence: Finding the Tenders Worth Bidding For"
+description: "A recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
+pubDate: 2026-12-10
+categories: ["AI","Analytics"]
 cover: "../../assets/uploads/2026/10/tender-matches.jpg"
 banner: "../../assets/uploads/2026/10/tender-matches-banner.jpg"
 card:
-  role: "Python, OpenAI, Qdrant, neural recommender"
-  problem: "Saudi Arabia publishes about 100 government tenders a day, in Arabic, and the education ones are easy to miss."
-  action: "I built a tool that scores each new tender with a neural-network recommender and estimates its value, likely competitors and compliance risk."
-  outcome: "Its scored shortlists inform my work at Pearson, from tender links for colleagues to briefings on the KSA market."
+  role: "Python, multilingual embeddings, two-tower recommender"
+  problem: "Saudi Arabia publishes about 50,000 government tenders a year, almost all in Arabic, and the right ones are easy to miss."
+  action: "I built a recommender that ranks open tenders for each supplier, and improved it in measured steps, from simple baselines to a two-tower neural network."
+  outcome: "The best version puts half of a supplier's real bids in its top 100, and I use its shortlists in my work at Pearson."
 ---
 
-## Solution Overview
+## The Problem
 
-Saudi government procurement runs through Etimad, the national tendering platform. It publishes about 100 new tenders a day, roughly 50,000 a year, almost all of them in Arabic. Education tenders are scattered across ministries, universities and directorates, and without a systematic way to read them, good opportunities go unseen and nobody can say how much public education business there is.
+Saudi government procurement runs through Etimad, the national tendering platform. It publishes about 100 new tenders a day, roughly 50,000 a year, almost all of them in Arabic. For a supplier, the right tenders are scattered across ministries, universities and regional directorates, and reading them all isn't realistic. Good opportunities go unseen.
 
-In June 2025 I started collecting the data and building my own tool to answer two questions: which new tenders are worth a closer look this week, and what does the public education market in Saudi Arabia look like as a whole. It builds on my MSc research at Aston University, below.
+The question is a recommendation problem: **for each supplier, rank the open tenders so the ones it would really bid on come first.** It is the same shape of problem as recommending videos or products, with tenders as the items and suppliers as the users.
 
-## How It Works
+This sits alongside a separate piece of research, [Bid Intelligence from Public Data](/project/saudi-bid-intelligence/), which asks what a supplier can learn about a tender once it has found it.
 
--   **Collection.** Etimad is scraped five times a day, so new tenders are picked up while there is still time to respond.
--   **Matching.** Each tender is embedded with OpenAI embeddings and searched in Qdrant, a vector database, against an English profile of the education products I work with. Cross-lingual retrieval matches Arabic tenders to English descriptions without translating everything first.
--   **Scoring.** The candidates are then ranked by a neural recommender trained on six years of bids, described below. Its output is the fit score on each match.
--   **Explanation.** An LLM writes the reason behind each match in plain English, so it takes seconds to see why a tender was flagged.
--   **Estimation.** For each shortlisted tender, the tool estimates its likely winning price, the number of competitors to expect and the chance of rejection on compliance, so a decision rests on more than a keyword match.
+## Version 1: Semantic Matching
 
-![Illustrative example with sample data: the intelligence panel for one tender. Under the notice details Etimad publishes, three estimates: a likely winning price of SAR 2.4 to 3.1 million, 3 to 5 likely bidders, and a 1 in 4 chance of rejection on compliance, mostly for missing local-content documents.](../../assets/uploads/2026/10/tender-intelligence.jpg)
+The first tool, built in 2025, collects new tenders from Etimad five times a day and compares each one with an English description of what a supplier offers. Both are turned into embeddings, vectors that place texts with similar meaning close together, and searched in a vector database (Qdrant). Because the embedding model is multilingual, Arabic tenders match English descriptions without translating everything first. An LLM then writes a one-line reason for each match.
 
-Each run produces a scored file of opportunities. Of about 2,000 new tenders a month, typically 2–3 are worth acting on, and I send to Pearson colleagues the links to those (where I currently work).
+![Illustrative example with sample data: three new tenders ranked against an education product profile, each with a fit score and a one-line reason.](../../assets/uploads/2026/10/tender-matches.jpg)
 
-## How It Evolved
+It worked well enough to use. Of about 2,000 new tenders a month, it surfaced the 2–3 worth acting on, and I send the links to colleagues in my work at Pearson. But a similarity score says how alike two texts are, not whether a supplier would bid. Nothing in the system had ever seen an outcome, so there was no way to say how good it was.
 
-**Version 1: semantic matching.** The first system embedded every tender with OpenAI embeddings, stored them in Qdrant, and embedded a company profile the same way. Tenders that sat close to the profile in vector space ranked highest. It was fast, worked across Arabic and English, and produced the first ranked lists of opportunities. But the scores measured how similar two pieces of text were, not how likely a tender was to be worth bidding for. Nothing in the system had ever seen an outcome, so a high score could not be checked against anything.
+## Version 2: Learning from What Suppliers Actually Bid On
 
-**Version 2: learning from outcomes.** Six years of Etimad awards record who actually bid on what. Version 2 is a two-tower neural network, the architecture behind large recommender systems such as YouTube's, trained on that history. One tower turns each tender into a vector from its text, agency, activity and value; the other does the same for a supplier from what it offers and what it has bid on before. Training pulls suppliers towards the tenders they really bid on, so closeness now means likely interest rather than similar wording.
+Etimad also publishes who bid on what. That history turns the problem from guesswork into something measurable, and the second version is being built as a series of lab experiments, each written up before the next one starts.
 
-Learning from history also makes the system testable on history. The model is trained on earlier tenders and tested on later ones it has never seen: does it predict who actually bid? That gives every score an accuracy measure behind it, and a target to improve against. The version 1 approach is the baseline it has to beat.
+**The test.** History up to 2023 is used to rank the 13,511 open tenders of 2024 for each of 7,452 active suppliers. The truth is the tenders each supplier really bid on in 2024. Settings are chosen on 2023 and 2024 is scored once, so the result isn't tuned to the test.
 
-In a sense, version 1 was already a two-tower model, just an untrained one: both sides passed through the same off-the-shelf encoder. Version 2 keeps the shape and trains each tower on real behaviour.
+**The measures.** Recall@100 is the share of a supplier's real bids found in its top 100. A second measure came from thinking about the user rather than the model: how long does the list have to be to contain 90% of a supplier's real bids? A supplier won't trust a service that misses a third of its opportunities, however good the top of the list looks.
 
-## Understanding the Market
+**The steps.** Start simple, so every gain from a more complex model can be measured against something:
 
-The same data that finds individual opportunities also shows the shape of the market: which ministries and universities buy education services, how often, at what scale, and what is being asked for in tenders that are only published in Arabic. That picture informs my work at Pearson, and a year of it became a series of presentations to the Head of English Language Learning on the opportunities in KSA.
+| Method | Recall@100 | List length for 90% |
+|---|---|---|
+| Random | 0.008 | 12,160 |
+| The supplier's own past categories and agencies | 0.290 | 5,135 |
+| + similarity to the titles it bid on before | 0.418 | 3,103 |
+| + related categories and similar suppliers' bids | 0.429 | 2,770 |
+| Two-tower neural network, alone | 0.468 | 1,848 |
+| **Two-tower, blended with the hand-built ranking** | **0.514** | **1,569** |
 
-## From Research to a Working Tool
+**The two-tower model** is the architecture behind large recommender systems such as YouTube's. One tower turns each tender into a vector, from its text, agency, category, region, duration and other details. The other turns each supplier into a vector, from what it has bid on before. Training pulls each supplier towards the tenders it really bid on and away from ones it didn't, so closeness now means likely interest rather than similar wording. In a sense, version 1 was already a two-tower model, just an untrained one: both sides went through the same off-the-shelf encoder.
 
-The estimates are built on my MSc dissertation at Aston University, *Saudi Procurement Bid Intelligence*. The dissertation asked what is possible: it back-scraped six years of Etimad awards (75,000 competitions, 2020–2025) and tested how far public award data can predict the number of rivals, the risk of rejection and the winning price. This tool turns those findings into something I use every week. The neural recommender goes beyond the dissertation, which tested what award data can predict but did not build a recommender.
+**What it showed.** The two-tower model and the hand-built ranking were good at different things. The hand-built ranking was better at the very top, where repeat tenders are easy to spot; the neural network was better further down, where the less obvious opportunities sit. Blended, they beat both at every list length. The best version finds half of a supplier's real bids in its top 100, and fits 90% of them into a list of about 30 tenders a week, down from about 53 for the best hand-built ranking.
+
+## What It Means for a Supplier
+
+-   **A short weekly list instead of 100 tenders a day.** About 30 tenders a week to review, with 90% of the ones you would have bid on among them.
+-   **Scores you can check.** Every ranking is tested against what really happened, so a change to the model either improves the numbers or doesn't ship.
+
+In my own work, the shortlists help me understand the KSA education market and find Arabic-language opportunities, and a year of them became a series of briefings to the Head of English Language Learning on the opportunities in KSA.
 
 ## Next Steps
 
--   A multilingual embedding model, to compare against the current cross-lingual matching.
+-   Fine-tune the text encoder on tender text, instead of using it frozen.
+-   Score 2025, which no experiment has seen yet.
+-   Run the blended model in the live five-times-a-day collection, so the shortlist rests on the measured version.
 
-**Stack:** Python, web scraping, OpenAI embeddings and LLM, Qdrant, two-tower neural recommender, scheduled jobs.
+**Stack:** Python, web scraping, multilingual embeddings (multilingual-e5, OpenAI), Qdrant, two-tower neural recommender, LLM explanations, scheduled jobs.

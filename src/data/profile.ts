@@ -26,7 +26,12 @@ export const about = {
     {
       name: "Saudi Tender Intelligence",
       href: "/project/saudi-tender-intelligence/",
-      text: "an AI tool that builds on my MSc research at Aston: a neural-network recommender ranks new Saudi government tenders by fit, and estimates each one's value, competition and compliance risk. It informs my work at Pearson.",
+      text: "a recommender that ranks new Saudi government tenders for each supplier, improved experiment by experiment up to a two-tower neural network. Its shortlists inform my work at Pearson.",
+    },
+    {
+      name: "Bid Intelligence from Public Data",
+      href: "/project/saudi-bid-intelligence/",
+      text: "my MSc research at Aston: what five years of Saudi award data (63,000 tenders) can and can't tell a supplier about competition and price before it bids.",
     },
     {
       name: "Causal Blocks",
