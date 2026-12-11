@@ -4,8 +4,9 @@
 import sys
 
 FONTS = "/Users/george/Desktop/programming/projects/georgelindley.com/dist/_astro/fonts"
-INK, MUTED, RULE = "#262626", "#8a8a8a", "#e8e8e6"
-OR, TE, RED, GREY = "#fa953d", "#1f9e89", "#e0525a", "#b9b9b6"
+# A dark navy scheme with gold, sky and coral, so it reads apart from the orange/teal two-tower cover.
+INK, MUTED, RULE, PANEL = "#f4f1ea", "#93a0ba", "#2e3a52", "#1b2437"
+OR, TE, RED, GREY = "#f5b83d", "#4fb3e8", "#ff6f6f", "#5b6780"
 
 
 def bars(x, y, n, col):
@@ -19,7 +20,7 @@ def panel(x, y, w, h, label, strength, col, value, note, body):
     badge = "" if strength is None else bars(w - 84, 52, strength, col)
     lit = strength != 0
     return (f'<g transform="translate({x},{y})">'
-            f'<rect width="{w}" height="{h}" rx="18" fill="#fff" stroke="{RULE}" stroke-width="2"/>'
+            f'<rect width="{w}" height="{h}" rx="18" fill="{PANEL}" stroke="{RULE}" stroke-width="2"/>'
             f'<rect width="8" height="{h-36}" y="18" rx="4" fill="{col}"/>'
             f'<text x="36" y="52" font-size="20" font-weight="600" letter-spacing="2.5" fill="{MUTED}">{label}</text>'
             f'{badge}'
@@ -38,7 +39,7 @@ def price_body(x, y, w):
                     for v, t in [(0.1, "0.1m"), (1, "1m"), (10, "10m")])
     return (f'<rect x="{x}" y="{y+18}" width="{w}" height="12" rx="6" fill="{RULE}"/>'
             f'<rect x="{a}" y="{y+12}" width="{b-a}" height="24" rx="12" fill="{OR}" fill-opacity="0.85"/>'
-            f'<circle cx="{m}" cy="{y+24}" r="9" fill="#fff" stroke="{INK}" stroke-width="3"/>{ticks}')
+            f'<circle cx="{m}" cy="{y+24}" r="9" fill="{PANEL}" stroke="{INK}" stroke-width="3"/>{ticks}')
 
 
 def rivals_body(x, y, w):
@@ -54,7 +55,7 @@ def rivals_body(x, y, w):
 def reject_body(x, y, w):
     cells = []
     for i in range(12):
-        col = RED if i % 3 == 0 else "#f6d3d5"
+        col = RED if i % 3 == 0 else "#4a2b3a"
         cells.append(f'<rect x="{x+i*(w/12)}" y="{y+10}" width="{w/12-8}" height="32" rx="6" fill="{col}"/>')
     return "".join(cells)
 
@@ -81,7 +82,7 @@ def header(x, y, w):
 def page(w, h, body):
     faces = "".join(f'@font-face{{font-family:P;src:url("file://{FONTS}/{f}") format("woff2");font-weight:{wt};}}'
                     for f, wt in [("5fd18dd3e8b9ea31.woff2", 400), ("0599676d03ac86db.woff2", 500), ("5f6be5370034c958.woff2", 600)])
-    bg = "background:radial-gradient(circle,#dcdcd8 1.6px,transparent 2px) 0 0/26px 26px,#fafaf9;"
+    bg = "background:radial-gradient(circle,#223049 1.6px,transparent 2px) 0 0/26px 26px,#111a2b;"
     return (f'<html><head><style>{faces}html,body{{margin:0}}body{{width:{w}px;height:{h}px;{bg}font-family:P}}</style></head>'
             f'<body><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="P">{body}</svg></body></html>')
 
