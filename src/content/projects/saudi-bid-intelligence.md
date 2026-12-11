@@ -4,8 +4,8 @@ description: "What public award data can and can't tell a supplier before it bid
 pubDate: 2026-12-11
 categories: ["Data Analytics","Research"]
 graph:
-  path: ["Award history", "Rivals to expect", "Chance of winning", "Bid or not"]
-  edges: [["Award history", "Price to beat"], ["Price to beat", "Chance of winning"], ["Rejection risk", "Chance of winning"]]
+  path: ["Award data", "Price to beat", "Win chance"]
+  edges: [["Award data", "Rivals"], ["Award data", "Rejection risk"], ["Rivals", "Win chance"], ["Rejection risk", "Win chance"]]
 card:
   role: "Data analytics · descriptive and predictive, gradient boosting"
   problem: "Saudi Arabia publishes every government tender's bids and prices, but suppliers still decide whether to bid largely on instinct."
