@@ -4,8 +4,8 @@ description: "A game that teaches causal inference from age 12, built with a cod
 pubDate: 2026-09-29
 categories: ["AI","Analytics","Education"]
 link: "https://play.causalblocks.com"
-cover: "../../assets/uploads/2026/10/causal-blocks-cover.jpg"
-banner: "../../assets/uploads/2026/10/causal-blocks-banner.jpg"
+cover: "../../assets/uploads/2026/12/causal-blocks-card.jpg"
+banner: "../../assets/uploads/2026/12/causal-blocks-hero.jpg"
 card:
   role: "Claude Code, DoWhy, JavaScript"
   problem: "I believe children need skills that hold up in an increasingly uncertain future. As AI writes more of the answers, telling cause from coincidence is one of them, and almost nobody is taught it."
