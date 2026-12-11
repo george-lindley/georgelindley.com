@@ -36,7 +36,7 @@ export const about = {
     {
       name: "Causal Blocks",
       href: "/project/causal-blocks-interactive-causal-inference/",
-      text: "a game that teaches causal inference from age 12, because telling cause from coincidence is a human skill that matters more as AI writes more of the answers.",
+      text: "a game that teaches causal inference from age 12, from my belief that children need human skills for an uncertain future, and telling cause from coincidence matters more as AI writes more of the answers.",
     },
     {
       name: "Regulated Plants Database",

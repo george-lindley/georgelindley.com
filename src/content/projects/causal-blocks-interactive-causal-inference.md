@@ -8,7 +8,7 @@ cover: "../../assets/uploads/2026/10/causal-blocks-cover.jpg"
 banner: "../../assets/uploads/2026/10/causal-blocks-banner.jpg"
 card:
   role: "Claude Code, DoWhy, JavaScript"
-  problem: "As AI writes more of the answers, telling cause from coincidence becomes a core human skill, the kind I work on at Pearson. Almost nobody is taught it."
+  problem: "I believe children need skills that hold up in an increasingly uncertain future. As AI writes more of the answers, telling cause from coincidence is one of them, and almost nobody is taught it."
   action: "So I built a game that teaches causal inference from age 12: a coding agent writes the code, and I design the learning by playtesting every level."
   outcome: "A new level now takes minutes to generate, so the real work is playtesting."
 ---
@@ -19,7 +19,7 @@ card:
 
 Causal Blocks is a game that teaches the alternative, causal inference, to anyone aged 12 and up. Every case starts with a claim that one thing causes another. Players draw a map of what they think is going on, test it on the data, and catch the characters who make fake links. Those characters are the causal roles, given personalities. The Suspect is always pushing, and the Effect is the one everybody is trying to move. Around them: Mr Confounder, a puppet master who pulls two strings at once; Ms Mediator, who carries the Suspect's message to the Effect; Mr Bouncer, who guards the door to the data; Ms Nudge, a teenager with a slingshot who eggs the Suspect on; and Baby Wobble, who jiggles the Effect so it's hard to read. Anyone with no part in the story is the Bystander. Players collect them in a casebook and start spotting them in their own lives.
 
-Why a game about causality? As AI writes more of the answers we read, the human skill is judging them: is this link real, or a coincidence with a hidden cause? Human skills are also the focus of my work in English language education at Pearson, and causal reasoning is one I think deserves teaching far earlier than university.
+Why a game about causality? A belief that runs through my career in education is that children need preparing for an increasingly uncertain future, with human skills that keep their value whatever changes. As AI writes more of the answers we read, one of those skills is judging them: is this link real, or a coincidence with a hidden cause? Human skills are also the focus of my work in English language education at Pearson, and causal reasoning is one I think deserves teaching far earlier than university.
 
 The curriculum runs to 28 cases across four tracks, from made-up puzzle worlds where the right answer is known to real research data. Nine are playable today.
 
