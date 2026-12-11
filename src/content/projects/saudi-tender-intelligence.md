@@ -2,11 +2,11 @@
 title: "A Neural Network That Finds the Tenders Worth Bidding For"
 description: "An AI project: a neural network recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
 pubDate: 2026-12-10
-categories: ["AI","Machine Learning","Neural Networks"]
-cover: "../../assets/uploads/2026/10/tender-matches.jpg"
-banner: "../../assets/uploads/2026/10/tender-matches-banner.jpg"
+categories: ["Data Analytics","Machine Learning","Neural Networks"]
+cover: "../../assets/uploads/2026/12/two-tower-cover.jpg"
+banner: "../../assets/uploads/2026/12/two-tower-banner.jpg"
 card:
-  role: "AI · two-tower neural network, embeddings, LLM"
+  role: "Data analytics · two-tower neural network, embeddings, LLM"
   problem: "A hundred new tenders a day, almost all in Arabic: for any one supplier, the few worth its time are needles in a haystack."
   action: "I trained a two-tower neural network, the architecture behind YouTube's recommendations, on who bid on what, and made it beat a hand-built ranking step by step."
   outcome: "Half of a supplier's real bids now land in its top 100 of 13,500 open tenders, and I use the shortlists in my work at Pearson."
