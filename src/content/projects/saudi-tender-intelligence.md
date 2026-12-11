@@ -1,7 +1,7 @@
 ---
 title: "A Neural Network That Finds the Tenders Worth Bidding For"
 description: "An AI project: a neural network recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
-pubDate: 2026-12-10
+pubDate: 2026-12-11
 categories: ["Data Analytics","Machine Learning","Neural Networks"]
 cover: "../../assets/uploads/2026/12/two-tower-cover.jpg"
 banner: "../../assets/uploads/2026/12/two-tower-banner.jpg"
