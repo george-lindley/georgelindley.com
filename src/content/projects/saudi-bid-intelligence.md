@@ -8,9 +8,9 @@ graph:
   edges: [["Award data", "Rivals"], ["Award data", "Rejection risk"], ["Rivals", "Win chance"], ["Rejection risk", "Win chance"]]
 card:
   role: "Data analytics · descriptive and predictive, gradient boosting"
-  problem: "Saudi Arabia publishes every government tender's bids and prices, but suppliers still decide whether to bid largely on instinct."
-  action: "I assembled five years of awards (63,000 tenders, 412,000 bids) and tested what they can predict about a new tender before anyone bids."
-  outcome: "The data gives a reliable sense of a tender's scale and competition, but not a price to bid. Knowing which is which is the useful part."
+  problem: "One bid in three on Saudi government tenders is now rejected before its price is even read, and winners typically leave 15% on the table."
+  action: "From five years of public awards (63,000 tenders, 412,000 bids) I tested what a supplier can know about its rivals and the price to beat before it bids."
+  outcome: "Competition and a tender's scale can be predicted; the price to bid can't. Knowing where that line sits is what makes the rest worth trusting."
 ---
 
 ## The Problem

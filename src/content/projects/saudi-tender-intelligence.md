@@ -7,9 +7,9 @@ cover: "../../assets/uploads/2026/10/tender-matches.jpg"
 banner: "../../assets/uploads/2026/10/tender-matches-banner.jpg"
 card:
   role: "AI · two-tower neural network, embeddings, LLM"
-  problem: "Saudi Arabia publishes about 50,000 government tenders a year, almost all in Arabic, and the right ones are easy to miss."
-  action: "I trained a two-tower neural network to rank open tenders for each supplier, and measured every step against simple baselines."
-  outcome: "The best version puts half of a supplier's real bids in its top 100, and I use its shortlists in my work at Pearson."
+  problem: "A hundred new tenders a day, almost all in Arabic: for any one supplier, the few worth its time are needles in a haystack."
+  action: "I trained a two-tower neural network, the architecture behind YouTube's recommendations, on who bid on what, and made it beat a hand-built ranking step by step."
+  outcome: "Half of a supplier's real bids now land in its top 100 of 13,500 open tenders, and I use the shortlists in my work at Pearson."
 ---
 
 ## The Problem
