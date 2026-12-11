@@ -1,5 +1,5 @@
 ---
-title: "Business Intelligence from Public Tenders: What Five Years of Awards Can Tell a Supplier"
+title: "Business Intelligence from Public Tenders"
 description: "What public award data can and can't tell a supplier before it bids, tested on 63,000 Saudi government tenders from 2021–2025: a useful check on price and competition, not a price to bid."
 pubDate: 2026-12-11
 categories: ["Business Analytics","Research"]
