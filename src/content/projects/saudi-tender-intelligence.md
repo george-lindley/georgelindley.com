@@ -9,7 +9,7 @@ card:
   role: "Data analytics · two-tower neural network, embeddings, LLM"
   problem: "A hundred new tenders a day, almost all in Arabic: for any one supplier, the few worth its time are needles in a haystack."
   action: "I trained a two-tower neural network, the architecture behind YouTube's recommendations, on who bid on what, and made it beat a hand-built ranking step by step."
-  outcome: "Half of a supplier's real bids now land in its top 100 of 13,500 open tenders, and I use the shortlists in my work at Pearson."
+  outcome: "Half of a supplier's real bids now land in its top 100 of 13,500 open tenders, and its shortlists inform our work at Pearson."
 ---
 
 ## The Problem

@@ -6,9 +6,9 @@ categories: ["Business Analytics","Research"]
 cover: "../../assets/uploads/2026/12/bid-signals-cover.jpg"
 banner: "../../assets/uploads/2026/12/bid-signals-banner.jpg"
 card:
-  role: "Business analytics · descriptive and predictive, gradient boosting"
+  role: "Business analytics · descriptive and predictive"
   problem: "One bid in three on Saudi government tenders is now rejected before its price is even read, and winners typically leave 15% on the table."
-  action: "From five years of public awards (63,000 tenders, 412,000 bids) I tested what a supplier can know about its rivals and the price to beat before it bids."
+  action: "For my MSc research at Aston, I used five years of public awards (63,000 tenders, 412,000 bids) to test what a supplier can know about its rivals and the price to beat before it bids."
   outcome: "Competition and a tender's scale can be predicted; the price to bid can't. Knowing where that line sits is what makes the rest worth trusting."
 ---
 
