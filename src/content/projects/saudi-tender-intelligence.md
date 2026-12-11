@@ -1,14 +1,14 @@
 ---
-title: "Saudi Tender Intelligence: Finding the Tenders Worth Bidding For"
-description: "A recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
+title: "Saudi Tender Intelligence: A Neural Network Recommender for Government Tenders"
+description: "An AI project: a neural network recommender that ranks new Saudi government tenders for each supplier, built up experiment by experiment from simple baselines to a two-tower neural network, and scored against the tenders suppliers really bid on."
 pubDate: 2026-12-10
-categories: ["AI","Analytics"]
+categories: ["AI","Machine Learning","Neural Networks"]
 cover: "../../assets/uploads/2026/10/tender-matches.jpg"
 banner: "../../assets/uploads/2026/10/tender-matches-banner.jpg"
 card:
-  role: "Python, multilingual embeddings, two-tower recommender"
+  role: "AI · two-tower neural network, embeddings, LLM"
   problem: "Saudi Arabia publishes about 50,000 government tenders a year, almost all in Arabic, and the right ones are easy to miss."
-  action: "I built a recommender that ranks open tenders for each supplier, and improved it in measured steps, from simple baselines to a two-tower neural network."
+  action: "I trained a two-tower neural network to rank open tenders for each supplier, and measured every step against simple baselines."
   outcome: "The best version puts half of a supplier's real bids in its top 100, and I use its shortlists in my work at Pearson."
 ---
 
@@ -28,7 +28,7 @@ The first tool, built in 2025, collects new tenders from Etimad five times a day
 
 It worked well enough to use. Of about 2,000 new tenders a month, it surfaced the 2–3 worth acting on, and I send the links to colleagues in my work at Pearson. But a similarity score says how alike two texts are, not whether a supplier would bid. Nothing in the system had ever seen an outcome, so there was no way to say how good it was.
 
-## Version 2: Learning from What Suppliers Actually Bid On
+## Version 2: A Neural Network That Learns from What Suppliers Bid On
 
 Etimad also publishes who bid on what. That history turns the problem from guesswork into something measurable, and the second version is being built as a series of lab experiments, each written up before the next one starts.
 
@@ -47,7 +47,7 @@ Etimad also publishes who bid on what. That history turns the problem from guess
 | Two-tower neural network, alone | 0.468 | 1,848 |
 | **Two-tower, blended with the hand-built ranking** | **0.514** | **1,569** |
 
-**The two-tower model** is the architecture behind large recommender systems such as YouTube's. One tower turns each tender into a vector, from its text, agency, category, region, duration and other details. The other turns each supplier into a vector, from what it has bid on before. Training pulls each supplier towards the tenders it really bid on and away from ones it didn't, so closeness now means likely interest rather than similar wording. In a sense, version 1 was already a two-tower model, just an untrained one: both sides went through the same off-the-shelf encoder.
+**The neural network.** The two-tower model is the architecture behind large recommender systems such as YouTube's. One tower turns each tender into a vector, from its text, agency, category, region, duration and other details. The other turns each supplier into a vector, from what it has bid on before. Training pulls each supplier towards the tenders it really bid on and away from ones it didn't, so closeness now means likely interest rather than similar wording. In a sense, version 1 was already a two-tower model, just an untrained one: both sides went through the same off-the-shelf encoder.
 
 **What it showed.** The two-tower model and the hand-built ranking were good at different things. The hand-built ranking was better at the very top, where repeat tenders are easy to spot; the neural network was better further down, where the less obvious opportunities sit. Blended, they beat both at every list length. The best version finds half of a supplier's real bids in its top 100, and fits 90% of them into a list of about 30 tenders a week, down from about 53 for the best hand-built ranking.
 

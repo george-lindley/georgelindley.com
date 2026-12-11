@@ -2,12 +2,12 @@
 title: "Bid Intelligence from Public Data: What Five Years of Saudi Tenders Can Tell a Supplier"
 description: "What public award data can and can't tell a supplier before it bids, tested on 63,000 Saudi government tenders from 2021–2025: a useful check on price and competition, not a price to bid."
 pubDate: 2026-12-11
-categories: ["Analytics","Research"]
+categories: ["Data Analytics","Research"]
 graph:
   path: ["Award history", "Rivals to expect", "Chance of winning", "Bid or not"]
   edges: [["Award history", "Price to beat"], ["Price to beat", "Chance of winning"], ["Rejection risk", "Chance of winning"]]
 card:
-  role: "Python, gradient boosting, out-of-time testing"
+  role: "Data analytics · descriptive and predictive, gradient boosting"
   problem: "Saudi Arabia publishes every government tender's bids and prices, but suppliers still decide whether to bid largely on instinct."
   action: "I assembled five years of awards (63,000 tenders, 412,000 bids) and tested what they can predict about a new tender before anyone bids."
   outcome: "The data gives a reliable sense of a tender's scale and competition, but not a price to bid. Knowing which is which is the useful part."

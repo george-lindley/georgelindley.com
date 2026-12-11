@@ -26,12 +26,12 @@ export const about = {
     {
       name: "Saudi Tender Intelligence",
       href: "/project/saudi-tender-intelligence/",
-      text: "a recommender that ranks new Saudi government tenders for each supplier, improved experiment by experiment up to a two-tower neural network. Its shortlists inform my work at Pearson.",
+      text: "an AI project: a two-tower neural network that ranks new Saudi government tenders for each supplier, measured experiment by experiment against simple baselines. Its shortlists inform my work at Pearson.",
     },
     {
       name: "Bid Intelligence from Public Data",
       href: "/project/saudi-bid-intelligence/",
-      text: "my MSc research at Aston: what five years of Saudi award data (63,000 tenders) can and can't tell a supplier about competition and price before it bids.",
+      text: "data analytics from my MSc research at Aston: what five years of Saudi award data (63,000 tenders) can and can't tell a supplier about competition and price before it bids.",
     },
     {
       name: "Causal Blocks",
