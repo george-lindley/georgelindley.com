@@ -3,9 +3,8 @@ title: "Business Intelligence from Public Tenders: What Five Years of Awards Can
 description: "What public award data can and can't tell a supplier before it bids, tested on 63,000 Saudi government tenders from 2021–2025: a useful check on price and competition, not a price to bid."
 pubDate: 2026-12-11
 categories: ["Business Analytics","Research"]
-graph:
-  path: ["Award data", "Price to beat", "Win chance"]
-  edges: [["Award data", "Rivals"], ["Award data", "Rejection risk"], ["Rivals", "Win chance"], ["Rejection risk", "Win chance"]]
+cover: "../../assets/uploads/2026/12/bid-signals-cover.jpg"
+banner: "../../assets/uploads/2026/12/bid-signals-banner.jpg"
 card:
   role: "Business analytics · descriptive and predictive, gradient boosting"
   problem: "One bid in three on Saudi government tenders is now rejected before its price is even read, and winners typically leave 15% on the table."
