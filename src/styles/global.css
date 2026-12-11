@@ -23,7 +23,7 @@
   --sidebar: 15rem;
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
   --content: 96rem;   /* section pages: wide, centred in the space beside the sidebar */
-  --measure: 46rem;   /* article column: ~75 characters of 18px prose */
+  --measure: 52rem;   /* article column: ~85 characters of 18px prose */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
