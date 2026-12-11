@@ -4,9 +4,9 @@
 import sys
 
 FONTS = "/Users/george/Desktop/programming/projects/georgelindley.com/dist/_astro/fonts"
-# A dark navy scheme with gold, sky and coral, so it reads apart from the orange/teal two-tower cover.
-INK, MUTED, RULE, PANEL = "#f4f1ea", "#93a0ba", "#2e3a52", "#1b2437"
-OR, TE, RED, GREY = "#f5b83d", "#4fb3e8", "#ff6f6f", "#5b6780"
+# A light scheme in indigo, violet and rose, so it reads apart from the orange/teal two-tower cover.
+INK, MUTED, RULE, PANEL = "#23233a", "#8a8aa3", "#e6e6f2", "#ffffff"
+OR, TE, RED, GREY = "#4f5bd5", "#9b51c9", "#e0457b", "#b8b8c8"
 
 
 def bars(x, y, n, col):
@@ -55,7 +55,7 @@ def rivals_body(x, y, w):
 def reject_body(x, y, w):
     cells = []
     for i in range(12):
-        col = RED if i % 3 == 0 else "#4a2b3a"
+        col = RED if i % 3 == 0 else "#f8d3e1"
         cells.append(f'<rect x="{x+i*(w/12)}" y="{y+10}" width="{w/12-8}" height="32" rx="6" fill="{col}"/>')
     return "".join(cells)
 
@@ -82,7 +82,7 @@ def header(x, y, w):
 def page(w, h, body):
     faces = "".join(f'@font-face{{font-family:P;src:url("file://{FONTS}/{f}") format("woff2");font-weight:{wt};}}'
                     for f, wt in [("5fd18dd3e8b9ea31.woff2", 400), ("0599676d03ac86db.woff2", 500), ("5f6be5370034c958.woff2", 600)])
-    bg = "background:radial-gradient(circle,#223049 1.6px,transparent 2px) 0 0/26px 26px,#111a2b;"
+    bg = "background:radial-gradient(circle,#dcdcec 1.6px,transparent 2px) 0 0/26px 26px,#f5f5fb;"
     return (f'<html><head><style>{faces}html,body{{margin:0}}body{{width:{w}px;height:{h}px;{bg}font-family:P}}</style></head>'
             f'<body><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="P">{body}</svg></body></html>')
 
