@@ -66,7 +66,8 @@ export const resume = {
       points: [
         "Lead commercial and growth strategy for KSA and Bahrain; have managed an account manager since 2022.",
         "Championed 3 new schools titles for the most lucrative segments (2 in 2027, 1 in 2028), with a new bundled-solutions offer.",
-        "Inform KSA sales with tender intelligence I built: a neural-network recommender surfaces the 2–3 Arabic-language education tenders a month worth acting on, and my MSc analysis of five years of Saudi award data informs how we read competition and pricing before bidding.",
+        "Surface the 2–3 Arabic-language education tenders a month worth acting on, with a neural-network recommender I built.",
+        "Inform how we read competition and pricing before bidding, with my MSc analysis of five years of Saudi award data.",
         "Act as solutions consultant in university technical decisions, such as LTI integration versus batch registration for digital learning platforms.",
         "Translate institutional and workforce needs into product positioning, pricing and go-to-market decisions with senior commercial, academic and product stakeholders.",
       ],
