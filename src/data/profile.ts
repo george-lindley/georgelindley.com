@@ -65,7 +65,7 @@ export const resume = {
       org: "Pearson Middle East",
       points: [
         "Lead commercial and growth strategy for KSA and Bahrain; have managed an account manager since 2022.",
-        "Championed 3 new schools titles for the most lucrative segments (2 in 2027, 1 in 2028), with a new bundled-solutions offer.",
+        "Led a pivot to a schools strategy: championed 3 new titles for the most lucrative segments (2 in 2027, 1 in 2028), with a new bundled-solutions offer.",
         "Surface the 2–3 Arabic-language education tenders a month worth acting on, with a neural-network recommender I built.",
         "Inform how we read competition and pricing before bidding, with my MSc analysis of five years of Saudi award data.",
         "Act as solutions consultant in university technical decisions, such as LTI integration versus batch registration for digital learning platforms.",
