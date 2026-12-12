@@ -26,11 +26,13 @@ The first tool, built in 2025, collects new tenders from Etimad five times a day
 
 ![Illustrative example with sample data: three new tenders ranked against an education product profile, each with a fit score and a one-line reason.](../../assets/uploads/2026/10/tender-matches.jpg)
 
-It worked well enough to use. Of about 2,000 new tenders a month, it surfaced the 2–3 worth acting on, and I send the links to colleagues in my work at Pearson. But a similarity score says how alike two texts are, not whether a supplier would bid. Nothing in the system had ever seen an outcome, so there was no way to say how good it was.
+It worked well enough to use. Of about 2,000 new tenders a month, it surfaced the 2–3 worth acting on, and I send the links to colleagues in my work at Pearson.
+
+**The problem: no ground truth.** A supplier's profile came from a form, in effect *tell me what you do*. The thousands of suppliers in Etimad's bid records never filled in that form, so there was no way to rank a past year's tenders for them and check the ranking against what they really bid on. A similarity score says how alike two texts are, not whether a supplier would bid, and with nothing to test it against, nobody could say how precise it was.
 
 ## Version 2: A Neural Network That Learns from What Suppliers Bid On
 
-Etimad also publishes who bid on what. That history turns the problem from guesswork into something measurable, and the second version is being built as a series of lab experiments, each written up before the next one starts.
+Etimad also publishes who bid on what, and that history fills in the form for every supplier in it. Version 2 replaces *tell me what you do* with what each supplier has done: its profile is read from the tenders it bid on before. Because profiles and outcomes now come from the same records, the model can be trained on one period and scored on the next year against what really happened. The second version is being built as a series of lab experiments, each written up before the next one starts.
 
 **The test.** History up to 2023 is used to rank the 13,511 open tenders of 2024 for each of 7,452 active suppliers. The truth is the tenders each supplier really bid on in 2024. Settings are chosen on 2023 and 2024 is scored once, so the result isn't tuned to the test.
 
