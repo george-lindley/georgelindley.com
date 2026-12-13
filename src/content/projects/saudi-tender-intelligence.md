@@ -9,7 +9,7 @@ card:
   role: "Data analytics · two-tower neural network, embeddings, LLM"
   problem: "A hundred new tenders a day, almost all in Arabic: for any one supplier, the few worth its time are needles in a haystack."
   action: "I trained a two-tower neural network, the architecture behind YouTube's recommendations, on who bid on what, and made it beat a hand-built ranking step by step."
-  outcome: "Half of a supplier's real bids now land in its top 100 of 13,500 open tenders, and its shortlists inform our work at Pearson."
+  outcome: "Nearly 6 in 10 of a supplier's real bids now land in its top 100 of 13,500 open tenders, and its shortlists inform our work at Pearson."
 ---
 
 ## The Problem
@@ -47,23 +47,27 @@ Etimad also publishes who bid on what, and that history fills in the form for ev
 | + similarity to the titles it bid on before | 0.418 | 3,103 |
 | + related categories and similar suppliers' bids | 0.429 | 2,770 |
 | Two-tower neural network, alone | 0.468 | 1,848 |
-| **Two-tower, blended with the hand-built ranking** | **0.514** | **1,569** |
+| Two-tower, blended with the hand-built ranking | 0.514 | 1,569 |
+| Two-tower with the text encoder fine-tuned, alone | 0.565 | 1,289 |
+| **Fine-tuned two-tower, blended with the hand-built ranking** | **0.582** | **1,166** |
 
 **The neural network.** The two-tower model is the architecture behind large recommender systems such as YouTube's. One tower turns each tender into a vector, from its text, agency, category, region, duration and other details. The other turns each supplier into a vector, from what it has bid on before. Training pulls each supplier towards the tenders it really bid on and away from ones it didn't, so closeness now means likely interest rather than similar wording. In a sense, version 1 was already a two-tower model, just an untrained one: both sides went through the same off-the-shelf encoder.
 
-**What it showed.** The two-tower model and the hand-built ranking were good at different things. The hand-built ranking was better at the very top, where repeat tenders are easy to spot; the neural network was better further down, where the less obvious opportunities sit. Blended, they beat both at every list length. The best version finds half of a supplier's real bids in its top 100, and fits 90% of them into a list of about 30 tenders a week, down from about 53 for the best hand-built ranking.
+**What it showed.** The two-tower model and the hand-built ranking were good at different things. The hand-built ranking was better at the very top, where repeat tenders are easy to spot; the neural network was better further down, where the less obvious opportunities sit. Blended, they beat both at every list length.
+
+**Fine-tuning the encoder.** In those runs the text encoder was frozen: the towers could re-weight its vectors but not change how it reads a tender. The next experiment let it learn from who bid on what. Against an identical model with the encoder frozen, the list needed for 90% of bids fell by a third, from 1,928 to 1,289. A tender title that means "this is for us" to someone in the trade often looks like many others to an off-the-shelf model, and training is how it learns the difference. Blended with the hand-built ranking, the best version now finds nearly 6 in 10 of a supplier's real bids in its top 100, and fits 90% of them into a list of about 22 tenders a week, down from about 53 for the best hand-built ranking.
 
 ## What It Means for a Supplier
 
--   **A short weekly list instead of 100 tenders a day.** About 30 tenders a week to review, with 90% of the ones you would have bid on among them.
+-   **A short weekly list instead of 100 tenders a day.** About 22 tenders a week to review, with 90% of the ones you would have bid on among them.
 -   **Scores you can check.** Every ranking is tested against what really happened, so a change to the model either improves the numbers or doesn't ship.
 
 In my own work, the shortlists help me understand the KSA education market and find Arabic-language opportunities, and a year of them became a series of briefings to the Head of English Language Learning on the opportunities in KSA.
 
 ## Next Steps
 
--   Fine-tune the text encoder on tender text, instead of using it frozen.
+-   Rerun the fine-tuned model with more seeds: the result rests on one training run.
 -   Score 2025, which no experiment has seen yet.
 -   Run the blended model in the live five-times-a-day collection, so the shortlist rests on the measured version.
 
-**Stack:** Python, web scraping, multilingual embeddings (multilingual-e5, OpenAI), Qdrant, two-tower neural recommender, LLM explanations, scheduled jobs.
+**Stack:** Python, web scraping, multilingual embeddings (multilingual-e5, OpenAI), Qdrant, two-tower neural recommender, encoder fine-tuning (PyTorch, cloud GPU), LLM explanations, scheduled jobs.
