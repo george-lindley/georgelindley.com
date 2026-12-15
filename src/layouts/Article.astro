@@ -18,6 +18,8 @@ interface Props {
   title: string;
   description: string;
   pubDate: Date;
+  /** Optional revision date, shown as "Updated <Month Year>". */
+  updated?: Date;
   categories: string[];
   cover?: ImageMetadata;
   /** Optional banner-shaped (32:9) image, when the cover would crop badly. */
@@ -27,7 +29,7 @@ interface Props {
   link?: string;
   back: { href: string; label: string };
 }
-const { section, seed, transitionName, title, description, pubDate, categories, cover, banner, graph, minutes, link, back } = Astro.props;
+const { section, seed, transitionName, title, description, pubDate, updated, categories, cover, banner, graph, minutes, link, back } = Astro.props;
 const ogImage = cover
   ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src
   : `/og/${section === 'blog' ? 'blog' : 'project'}/${seed}.png`; // generated at build, see pages/og/
@@ -52,6 +54,7 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
         <h1>{title}</h1>
         <p class="meta">
           <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updated && <> (updated <time datetime={updated.toISOString()}>{updated.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</time>)</>}
           {minutes && <>, {minutes} min read</>}
           {categories.length > 0 && <> in {categories.join(', ')}</>}
         </p>

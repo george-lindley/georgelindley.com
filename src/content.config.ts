@@ -35,6 +35,8 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string(),
       pubDate: z.coerce.date(),
+      // Optional: shown as "Updated <Month Year>" after the date, when a project page is revised.
+      updated: z.coerce.date().optional(),
       categories: z.array(z.string()).default([]),
       cover: image().optional(),
       // Optional 32:9 image for the project page banner, when the cover would crop badly.

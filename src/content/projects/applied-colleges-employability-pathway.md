@@ -2,6 +2,7 @@
 title: "From Roundtable to Pathway: Employability for Saudi Applied Colleges"
 description: "I convened leaders from four Saudi Applied Colleges to define the future-ready graduate, then tailored a two-year Pearson pathway to what they told us: intensive English, an industry certificate, and deep integration with Blackboard."
 pubDate: 2026-05-20
+updated: 2026-12-15
 categories: ["Product Development", "Research"]
 cover: "../../assets/uploads/2026/05/applied-colleges-cover.jpg"
 banner: "../../assets/uploads/2026/05/applied-colleges-banner.jpg"
@@ -16,9 +17,11 @@ card:
 
 Saudi Arabia's Applied Colleges award two-year diplomas built for the job market. Their students need to leave employable, and in a Vision 2030 workplace that means working in English as well as knowing a trade.
 
+I led this as convener, pathway designer and solutions consultant.
+
 The colleges were being asked to do more with less:
 
--   **Fewer English hours.** Several colleges had fewer teaching hours than in previous years, but still aimed for mid-B1 to B1+ by the end of the first-year intensive English course.
+-   **Fewer English hours.** Several colleges had fewer teaching hours than in previous years, but still aimed for mid-B1 to B1+ (the top of intermediate on the CEFR scale) by the end of the first-year intensive English course.
 -   **Large classes.** Classes of 60 or more students make speaking and writing practice, and the marking that goes with it, hard to give everyone.
 -   **A wider brief.** Employers want communication, collaboration, data literacy and critical thinking, not English as a standalone subject.
 
@@ -59,7 +62,7 @@ The result is a two-year pathway that follows the Applied College diploma, rathe
 -   **Year one:** intensive English, aiming for B1+.
 -   **Year two:** the student's diploma subject, with one of 6–8 specialist tracks run in partnership with Pearson, each leading to a **Certiport** certificate: IT Specialist, Microsoft Office Specialist, generative AI, data analytics and more.
 
-Students graduate with two awards: their Applied College diploma from the university, and an internationally recognised certificate they can show an employer.
+The pathway is designed so that students graduate with two awards: their Applied College diploma from the university, and an internationally recognised certificate they can show an employer.
 
 * * *
 
@@ -73,7 +76,7 @@ The fix is **LTI (Learning Tools Interoperability)**, the standard that lets an 
 -   **Deep links.** Teachers place a specific Pearson activity straight into their Blackboard course, so students land on the exact task, not a home page.
 -   **Grade sync.** Scores flow back into the Blackboard gradebook, so progress lives in one place for students and teachers.
 
-This setup didn't exist in the form Saudi universities needed. I advocated for it, brought the Pearson teams and the university's IT team together, and led the rollout and testing. It is now live at one university, and it is the model for the colleges adopting the pathway.
+This setup didn't exist in the form Saudi universities needed. I advocated for it, brought the Pearson teams and the university's IT team together, and led the rollout and testing. [STATUS: live at N colleges / in setup at N]
 
 * * *
 
@@ -81,14 +84,15 @@ This setup didn't exist in the form Saudi universities needed. I advocated for i
 
 -   **Four new adoptions in 2026.** All four Applied Colleges at the roundtable adopted the pathway, starting with English.
 -   **From customers to advocates.** The colleges now co-host events, take reference calls from other institutions, and contribute to Pearson research.
+-   **[NUMBER of students on the pathway]** students on the pathway.
 -   **Blackboard integration live** at one university: single sign-on, deep links and grade sync.
--   **A cross-sell into certification.** One college is adopting the Certiport certificates for its second-year tracks.
+-   **A cross-sell into certification.** One college has [agreed / in progress] the Certiport certificates for its second-year tracks.
 
 * * *
 
 ## Next: Diagnosing the Employability Gap
 
-Pearson's research last year found a gap between what Saudi universities produce and what employers need. A research project now underway builds on it with a survey across the institutions, to diagnose *why* the gap exists and how much of it comes down to English. Findings are forthcoming.
+A survey across the institutions is now underway to find why the employability gap exists and how much of it comes down to English.
 
 * * *
 
