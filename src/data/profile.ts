@@ -5,7 +5,7 @@ export const profile = {
   name: "George Lindley",
   role: "AI Solutions Consultant",
   location: "Riyadh, KSA",
-  email: "george.j.lindley@gmail.com",
+  email: "hi@georgelindley.com",
   cv: "/files/george_lindley_cv_ai_solutions_consultant_2026.pdf",
   description:
     "I build GenAI and analytics products for education, workforce planning and institutional decision-making.",
