@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import Sidebar from '../components/Sidebar.astro';
+import Signup from '../components/Signup.astro';
 import { profile } from '../data/profile';
 import { goatcounter, googleSiteVerification, type Section } from '../data/site';
 import '../styles/global.css';
@@ -12,8 +13,10 @@ interface Props {
   /** Absolute or root-relative URL of a social preview image. */
   image?: string;
   type?: 'website' | 'article';
+  /** The slim footer signup; off where the page already ends with the full one. */
+  footerSignup?: boolean;
 }
-const { title, description = profile.description, section, image = '/og/site/default.png', type = 'website' } = Astro.props;
+const { title, description = profile.description, section, image = '/og/site/default.png', type = 'website', footerSignup = true } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
@@ -54,6 +57,11 @@ const speculation = JSON.stringify({
     <Sidebar section={section} />
     <main id="main" class="content">
       <slot />
+      {footerSignup && (
+        <footer class="site-footer">
+          <Signup variant="slim" />
+        </footer>
+      )}
     </main>
   </body>
 </html>
@@ -75,6 +83,12 @@ const speculation = JSON.stringify({
     color: #fff;
   }
   .skip:focus { top: 1rem; }
+  .site-footer {
+    padding: 2rem var(--gutter) 2.5rem;
+    border-top: 1px solid var(--rule);
+    background: var(--tint);
+  }
+  .site-footer > :global(*) { max-width: 36rem; margin-inline: auto; }
   @media (max-width: 60rem) {
     .content { margin-left: 0; border-left: 0; }
   }

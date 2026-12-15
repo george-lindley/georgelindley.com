@@ -1,0 +1,82 @@
+---
+// Newsletter signup. A plain HTML form posted straight to Buttondown's embed endpoint:
+// the site is static (GitHub Pages), so there is no server to hold an API key, and
+// Buttondown asks that this endpoint is never called with fetch (the visitor may need
+// its CAPTCHA page). So it works with no JavaScript, and Buttondown shows the
+// "check your inbox" page itself, with its double opt-in confirmation email.
+//
+// The same list takes signups from causalblocks.com; the hidden metadata__ fields tell
+// the two sites apart (Buttondown lists metadata as a paid feature: check the first
+// signup actually carries `site`).
+interface Props {
+  /** "full" closes a post; "slim" sits in the page footer. */
+  variant?: 'full' | 'slim';
+}
+const { variant = 'full' } = Astro.props;
+const path = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const source = path || 'home';
+const id = `signup-email-${variant}`;
+const pitch = 'Once a month I write up one claim about AI and education, checked against the evidence.';
+---
+<form
+  class:list={['signup', variant]}
+  action="https://buttondown.com/api/emails/embed-subscribe/lindley"
+  method="post"
+>
+  {variant === 'full' && <h2 class="title">The newsletter</h2>}
+  <p class="pitch">{pitch}</p>
+  <div class="row">
+    <label class="visually-hidden" for={id}>Email address</label>
+    <input
+      id={id}
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder="you@example.com"
+    />
+    <button class="button" type="submit">Sign me up</button>
+  </div>
+  <input type="hidden" name="metadata__site" value="georgelindley.com" />
+  <input type="hidden" name="metadata__source" value={source} />
+  <p class="fine">One email a month. Your address is kept by Buttondown, never shared. Unsubscribe any time.</p>
+</form>
+
+<style>
+  .signup { margin: 0; }
+  .full {
+    margin-top: 4rem;
+    padding: 1.75rem clamp(1.25rem, 3vw, 2rem);
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+  }
+  .title { margin: 0 0 0.35rem; font-size: var(--step-1); }
+  .pitch { margin: 0 0 1rem; color: var(--ink); }
+  .full .pitch { font-size: 1.0625rem; }
+  .slim .pitch { margin-bottom: 0.75rem; font-size: var(--step--1); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  input[type='email'] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding: 0.6em 0.8em;
+    border: 1px solid #d6d6d3;
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem; /* 16px keeps iOS from zooming in on focus */
+  }
+  input[type='email']:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  /* No JS: the browser's own check is the inline error, shown once someone has typed. */
+  input[type='email']:user-invalid { border-color: #c0392b; }
+  .button { flex: 0 0 auto; border-radius: 0; font: inherit; font-size: var(--step--1); font-weight: 500; cursor: pointer; }
+
+  .fine { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
+
+  @media (max-width: 30rem) {
+    .button { flex: 1 1 100%; }
+  }
+</style>
