@@ -16,7 +16,7 @@ const { variant = 'full' } = Astro.props;
 const path = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const source = path || 'home';
 const id = `signup-email-${variant}`;
-const pitch = "A monthly report from the front line of AI in education in Saudi Arabia: what's working, what universities want, and the skills that matter.";
+const pitch = "A monthly report from the front line of AI in education in Saudi Arabia: what's working, what institutions want, and the skills that matter.";
 ---
 <form
   class:list={['signup', variant]}
