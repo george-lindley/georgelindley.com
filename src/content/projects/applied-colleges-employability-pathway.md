@@ -50,7 +50,7 @@ The roundtable turned a sales conversation into a shared brief. Each finding bec
 | What the colleges told us | How the pathway answers it |
 |---|---|
 | English matters as a route to employment, not as a subject on its own | Year one is intensive English; year two connects it to an industry certificate |
-| Fewer hours, same B1+ target | Flipped learning and online practice, inside the college's own Blackboard |
+| Fewer hours, same B1+ target | Flipped learning and online practice, inside the college's own Blackboard: one login, one gradebook |
 | Employability skills matter as much as the diploma subject | 6–8 tracks matched to the college's diplomas, each leading to an employer-recognised certificate |
 | Make study relevant to Vision 2030 jobs | Tracks in IT, Microsoft Office, generative AI and data analytics |
 
@@ -65,9 +65,15 @@ Students graduate with two awards: their Applied College diploma from the univer
 
 ## Step 3: Integrating with Blackboard
 
-Self-study only replaces lost hours if students actually do it, and Saudi students already live in their college's learning management system (LMS). So rather than send them to another website, I have been working on deep integration of Pearson's platform with Blackboard.
+Self-study only replaces lost hours if students actually do it, and Saudi students already live in their college's learning management system (LMS). Without integration, formative assessment meant a second platform: another login, another password to reset, and scores that teachers had to copy across by hand.
 
-The integration uses **LTI (Learning Tools Interoperability)**, the standard that lets an outside learning tool run inside an LMS. Students sign in once, Pearson activities open from within their Blackboard course, and their work can flow back to the teacher. Part of my role has been as solutions consultant in the colleges' technical decisions, such as LTI integration versus registering students in batches: LTI takes more setup but fits the way the college already teaches.
+The fix is **LTI (Learning Tools Interoperability)**, the standard that lets an outside learning tool run inside an LMS. The integration gives three things:
+
+-   **Single sign-on.** Students open Pearson activities with their university account. No second login.
+-   **Deep links.** Teachers place a specific Pearson activity straight into their Blackboard course, so students land on the exact task, not a home page.
+-   **Grade sync.** Scores flow back into the Blackboard gradebook, so progress lives in one place for students and teachers.
+
+This setup didn't exist in the form Saudi universities needed. I advocated for it, brought the Pearson teams and the university's IT team together, and led the rollout and testing. It is now live at one university, and it is the model for the colleges adopting the pathway.
 
 * * *
 
@@ -75,6 +81,7 @@ The integration uses **LTI (Learning Tools Interoperability)**, the standard tha
 
 -   **Four new adoptions in 2026.** All four Applied Colleges at the roundtable adopted the pathway, starting with English.
 -   **From customers to advocates.** The colleges now co-host events, take reference calls from other institutions, and contribute to Pearson research.
+-   **Blackboard integration live** at one university: single sign-on, deep links and grade sync.
 -   **A cross-sell into certification.** One college is adopting the Certiport certificates for its second-year tracks.
 
 * * *
