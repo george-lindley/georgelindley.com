@@ -1,7 +1,8 @@
 ---
 title: "From Roundtable to Pathway: Employability for Saudi Applied Colleges"
-description: "I convened leaders from four Saudi Applied Colleges to define the future-ready graduate, then tailored a two-year Pearson pathway to what they told us: intensive English, an industry certificate, and deep integration with Blackboard."
+description: "We brought together leaders from four Saudi Applied Colleges to define the future-ready graduate, then tailored a two-year Pearson pathway to what they told us: intensive English, an industry certificate, and deep integration with Blackboard."
 pubDate: 2026-05-20
+draft: true
 updated: 2026-12-15
 categories: ["Product Development", "Research"]
 cover: "../../assets/uploads/2026/05/applied-colleges-cover.jpg"
@@ -9,7 +10,7 @@ banner: "../../assets/uploads/2026/05/applied-colleges-banner.jpg"
 card:
   role: "Regional commercial lead · Pearson Middle East"
   problem: "Saudi Arabia's Applied Colleges have two years to make students employable, with fewer English hours than before and classes of 60 or more."
-  action: "I convened their leaders to define the graduate they need, then tailored a two-year Pearson pathway to it: English first, then an industry certificate, delivered inside Blackboard."
+  action: "We brought their leaders together to define the graduate they need, then tailored a two-year Pearson pathway to it: English first, then an industry certificate, delivered inside Blackboard."
   outcome: "Four new adoptions in 2026, all now advocates, and a cross-sell into certification."
 ---
 
@@ -17,7 +18,7 @@ card:
 
 Saudi Arabia's Applied Colleges award two-year diplomas built for the job market. Their students need to leave employable, and in a Vision 2030 workplace that means working in English as well as knowing a trade.
 
-I led this as convener, pathway designer and solutions consultant.
+My part was as convener, pathway designer and solutions consultant.
 
 The colleges were being asked to do more with less:
 
@@ -25,15 +26,15 @@ The colleges were being asked to do more with less:
 -   **Large classes.** Classes of 60 or more students make speaking and writing practice, and the marking that goes with it, hard to give everyone.
 -   **A wider brief.** Employers want communication, collaboration, data literacy and critical thinking, not English as a standalone subject.
 
-Pearson had a strong offer for this, but an off-the-shelf solution would not fit four colleges with different diplomas, timetables and systems. So before tailoring anything, I wanted the colleges to define the problem with us.
+Pearson had a strong offer for this, but an off-the-shelf solution would not fit four colleges with different diplomas, timetables and systems. So before tailoring anything, we asked the colleges to define the problem with us.
 
 * * *
 
 ## Step 1: Convening the Colleges
 
-In May 2026 I convened a leadership roundtable, co-hosted by Pearson and one of the colleges, for leaders from four Applied Colleges. I designed the day around one question: **what does a future-ready graduate look like, and what stands in the way?**
+In May 2026 we held a leadership roundtable, co-hosted by Pearson and one of the colleges, for leaders from four Applied Colleges. We built the day around one question: **what does a future-ready graduate look like, and what stands in the way?**
 
-The day combined a keynote on English as a route to employment, a visit to the host college's student English club and its new innovation centre, and a structured discussion. Afterwards I wrote up the findings as a report for the participants.
+The day combined a keynote on English as a route to employment, a visit to the host college's student English club and its new innovation centre, and a structured discussion. Afterwards we shared the findings with the participants as a report.
 
 What we heard:
 
@@ -76,7 +77,7 @@ The fix is **LTI (Learning Tools Interoperability)**, the standard that lets an 
 -   **Deep links.** Teachers place a specific Pearson activity straight into their Blackboard course, so students land on the exact task, not a home page.
 -   **Grade sync.** Scores flow back into the Blackboard gradebook, so progress lives in one place for students and teachers.
 
-This setup didn't exist in the form Saudi universities needed. I advocated for it, brought the Pearson teams and the university's IT team together, and led the rollout and testing. [STATUS: live at N colleges / in setup at N]
+This setup didn't exist in the form Saudi universities needed, so we brought the Pearson teams and the university's IT team together to roll it out and test it. [STATUS: live at N colleges / in setup at N]
 
 * * *
 
