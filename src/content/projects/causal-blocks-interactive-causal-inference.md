@@ -1,29 +1,56 @@
 ---
-title: "Causal Blocks: A Causal Inference Game, Built with AI and Shaped by Playtesting"
-description: "A game that teaches causal inference from age 12, built with a coding agent and designed through playtesting. A set of AI skills now turns a new dataset into a playable level in minutes."
+title: "Causal Blocks: A Causal Inference Game and Course, Built with AI"
+description: "Causality for Non-Statisticians: a free course and game that teaches causal inference to people who make decisions from data but never studied statistics. Built with a coding agent, designed through playtesting, with 48 published learning objectives."
 pubDate: 2026-09-29
+updated: 2026-12-16
 categories: ["AI","Analytics","Education"]
-link: "https://play.causalblocks.com"
+link: "https://causalblocks.com/play/"
 cover: "../../assets/uploads/2026/12/causal-blocks-card.jpg"
 banner: "../../assets/uploads/2026/12/causal-blocks-hero.jpg"
 card:
   role: "Claude Code, DoWhy, JavaScript"
-  problem: "I believe children need skills that hold up in an increasingly uncertain future. As AI writes more of the answers, telling cause from coincidence is one of them, and almost nobody is taught it."
-  action: "So I built a game that teaches causal inference from age 12: a coding agent writes the code, and I design the learning by playtesting every level."
-  outcome: "A new level now takes minutes to generate, so the real work is playtesting."
+  problem: "Most people who make decisions from data never studied statistics, and as AI writes more of the answers, telling cause from coincidence matters more. Almost nobody is taught it."
+  action: "So I built Causality for Non-Statisticians: a game of 32 levels and a course with 48 published learning objectives. A coding agent writes the code; I design the learning by playtesting."
+  outcome: "All 32 levels are playable, with a kids' track alongside, and a new level takes minutes to generate, so the real work is playtesting."
 ---
 
 ## Solution Overview
 
 "Correlation is not causation" is one of the first things anyone learns about data. What to do instead usually isn't taught at all. Most analytics courses teach estimation in depth, then leave students with a rule of thumb: when in doubt, control for more variables. That rule can quietly change the question being answered, or create bias that wasn't there.
 
-Causal Blocks is a game that teaches the alternative, causal inference, to anyone aged 12 and up. Every case starts with a claim that one thing causes another. Players draw a map of what they think is going on, test it on the data, and catch the characters who make fake links. Those characters are the causal roles, given personalities. The Suspect is always pushing, and the Effect is the one everybody is trying to move. Around them: Mr Confounder, a puppet master who pulls two strings at once; Ms Mediator, who carries the Suspect's message to the Effect; Mr Bouncer, who guards the door to the data; Ms Nudge, a teenager with a slingshot who eggs the Suspect on; and Baby Wobble, who jiggles the Effect so it's hard to read. Anyone with no part in the story is the Bystander. Players collect them in a casebook and start spotting them in their own lives.
+Causal Blocks teaches the alternative, causal inference, to people who never studied statistics. The learner I picture is an adult who makes decisions from data at work: a manager reading a dashboard, a teacher reading research, anyone weighing a headline or a colleague's "this caused that". It is now a free course, **Causality for Non-Statisticians**, with the game as the way to learn it.
 
-Why a game about causality? A belief that runs through my career in education is that children need preparing for an increasingly uncertain future, with human skills that keep their value whatever changes. As AI writes more of the answers we read, one of those skills is judging them: is this link real, or a coincidence with a hidden cause? Human skills are also the focus of my work in English language education at Pearson, and causal reasoning is one I think deserves teaching far earlier than university.
+Every level starts with a claim that one thing causes another, and the player works out whether it holds up, catching the characters who make fake links. Those characters are the causal roles, given personalities. The Suspect is always pushing, and the Effect is the one everybody is trying to move. Around them: Mr Confounder, a puppet master who pulls two strings at once; Messenger Boy, who carries the Suspect's message to the Effect; The Doorman, who guards the door to the data; Miss Nudge, who eggs the Suspect on; and Baby Wobble, who jiggles the Effect so it's hard to read. Anyone with no part in the story is Nobody Special. A second cast stands for the ways people get fooled: Corey Lashun, the reporter who prints a correlation as a cause; Noah Lott, the expert you're meant to believe because he's an expert; Otto Complete, a robot that never says "I don't know"; and The Crowd, who all believe it because everyone else does. Players collect them all and start spotting them in their own lives.
 
-The curriculum runs to 28 cases across four tracks, from made-up puzzle worlds where the right answer is known to real research data. Nine are playable today.
+Why causality? A belief that runs through my career in education is that people need preparing for an increasingly uncertain future, with human skills that keep their value whatever changes. As AI writes more of the answers we read, one of those skills is judging them: is this link real, or a coincidence with a hidden cause? It started with children: I think causal reasoning deserves teaching far earlier than university, and the game has a kids' track of eight levels for playing together. Human skills are also the focus of my work in English language education at Pearson.
 
-[![The Causal Blocks learning journey: four tracks from Easy to Expert, a casebook of characters to collect, and the first cases of the Easy track.](../../assets/uploads/2026/10/causal-blocks-journey.jpg)](https://play.causalblocks.com)
+[![The Causal Blocks learning journey: four tracks from Easy to Expert, each ending in a rank from Data Literate to Data Scientist, with the first levels of the Easy track and two practice mini games beside each level.](../../assets/uploads/2026/12/causal-blocks-play.jpg)](https://causalblocks.com/play/)
+
+## The Game
+
+The game runs to 32 levels in four tracks of eight, and all of them are playable. Each track adds one thing the player does:
+
+1. **Easy: choose the test.** Made-up puzzle worlds where the right answer is known. The player picks the fair test: run it again, flip a coin to make the groups fair, or compare like with like.
+2. **Medium: explore the data.** Real data from here on. The player opens the data packet, sorts every column and finds the number before testing anything.
+3. **Hard: write it down.** Messier real data, and one piece of notation per level, written down as the player goes.
+4. **Expert: prove it.** Famous cases, and the full formulas behind the answer.
+
+Each level has two short mini games beside it, to practise the idea it has just introduced on made-up examples.
+
+## The Course
+
+A game alone has no syllabus. So I wrote one: **Causality for Non-Statisticians**, at two levels, with 48 published learning objectives.
+
+-   **Level 1: Without the Maths** (21 objectives, the Easy and Medium tracks). Judging an everyday causal claim: what else could explain a link, how to test it fairly, and what a result does and doesn't show about a group and about one person. No formulas.
+-   **Level 2: Reading the Maths** (27 objectives, the Hard and Expert tracks). The same reasoning with the notation and formulas behind it.
+
+Each objective uses the standard term, followed by the course's plain name for it, and links to the pages that teach it. The objectives can be downloaded as a PDF from the course page.
+
+[![The Causality for Non-Statisticians course page: Level 1, Without the Maths, with its numbered objectives, each linked to the idea pages that teach it, and buttons to start the level or download the objectives.](../../assets/uploads/2026/12/causal-blocks-course.jpg)](https://causalblocks.com/course/)
+
+Behind the objectives are around 40 idea pages, one for each idea the course teaches, from confounding and reverse causation to Simpson's paradox and regression discontinuity. Each page explains the idea in plain words, shows the maths, and has its own mini game that plays right there on the page, then leads on to the level it belongs to.
+
+[![The Confounding idea page: a plain explanation, Mr Confounder's card, a mini game that plays on the page, and more practice below.](../../assets/uploads/2026/12/causal-blocks-idea.jpg)](https://causalblocks.com/learn/confounding/)
 
 ## How It Was Built
 
@@ -31,30 +58,30 @@ The whole game is written by a coding agent (Claude Code, running Opus 5.5). I d
 
 1. **The interaction.** First, drawing a causal map had to feel good: dragging blocks, drawing arrows, seeing the estimate respond. Nothing else matters if that isn't fun.
 2. **The steps of a level.** With drawing working, each idea got its own screen: naming the role each block plays, then a separate screen for freezing (holding a variable fixed so you compare like with like). Before any of that, an introduction and a short animation turn the dataset into a real place in the player's mind. Each level ends with a concept-checking question: a short question that shows whether the idea landed, not just whether the answer was right.
-3. **Mini-games.** Short games between levels practise the main moves on made-up examples and keep the game from feeling samey.
-4. **Two reference levels.** I finished one medium level and then one expert level in full. The expert level settled the console: the data packet, the casebook and the controls every level shares.
-5. **The curriculum.** Then I mapped the whole game, idea by idea, to make sure everything I wanted to teach could be taught, in order, one new idea per level.
+3. **Mini games.** Short games practise the main moves on made-up examples and keep the game from feeling samey.
+4. **Two reference levels.** I finished two levels in full first: Heavy Pokémon (now a Hard level) and the small towns (Expert). The towns level settled the console: the data packet, the collection and the controls every level shares.
+5. **The curriculum.** Then I mapped the whole game, idea by idea, to make sure everything I wanted to teach could be taught, in order, one new idea per level. That map became the course's objectives.
 
 In parallel, I had already reviewed 15 to 20 public datasets as Jupyter notebooks, each with candidate causal diagrams and DoWhy estimates, then matched them to the curriculum. Some are simplified to fewer variables so they stay playable.
 
-Both of those workflows are now Claude Code skills: one turns a new dataset into a reviewed notebook, the other turns a notebook and a curriculum slot into a level. Generating a level takes three or four minutes. Twenty or fifty more levels is a playtesting question, not a building one.
+Both of those workflows are now Claude Code skills: one turns a new dataset into a reviewed notebook, the other turns a notebook and a curriculum slot into a level. Generating a level takes three or four minutes. More levels is a playtesting question, not a building one.
 
 ## Where AI Helps, and Where It Doesn't
 
-The agent is very good at building. It can try an idea in minutes, and rebuild a screen as many times as it takes. A second model (Fable) reviews the curriculum, and its review shaped the version of the maths written for older players.
+The agent is very good at building. It can try an idea in minutes, and rebuild a screen as many times as it takes. A second model (Fable) reviews the curriculum. The maths once had a track of its own; on 1 November it was folded into the Hard and Expert tracks, so every player meets the same cases and the maths arrives as notation on top of them.
 
-What AI can't yet do well is pedagogy. It doesn't know what a 12-year-old doesn't know, so it skips steps, uses a word before it has been taught, and puts two new ideas on one screen. Early on, one level asked players to "freeze" a variable before the game had shown them what a fair comparison looks like, and a first-time player had no idea what to do. The fix wasn't code. It was a curriculum rule, "scaffold before jargon": players now compare look-alike twins before they ever hear the word "freeze". Rules like that are written into the curriculum the agent works from, so each lesson learned in play changes every level built afterwards.
+What AI can't yet do well is pedagogy. It doesn't know what a beginner doesn't know, so it skips steps, uses a word before it has been taught, and puts two new ideas on one screen. Early on, one level asked players to "freeze" a variable before the game had shown them what a fair comparison looks like, and a first-time player had no idea what to do. The fix wasn't code. It was a curriculum rule, "scaffold before jargon": players now compare look-alike twins before they ever hear the word "freeze". Rules like that are written into the curriculum the agent works from, so each lesson learned in play changes every level built afterwards.
 
 ## The Playtesting Cycle
 
 Every level goes through the same cycle before it ships:
 
 1. **Generate.** The agent builds the level from its notebook and its slot in the curriculum.
-2. **Expert play-through.** I play it as the learning designer, bringing ten years of curriculum and course design. I look for jumps in difficulty, ambiguous wording, and places where the scaffolding runs out. The hard levels, like the ONS towns data, meant exploring the dataset with the agent: freezing different variables, watching the estimates move, and working out exactly what each character in the map was doing. I learned a great deal of causal inference this way.
+2. **Expert play-through.** I play it as the learning designer, bringing ten years of curriculum and course design. I look for jumps in difficulty, ambiguous wording, and places where the scaffolding runs out. The Expert levels, like the ONS towns data, meant exploring the dataset with the agent: freezing different variables, watching the estimates move, and working out exactly what each character in the map was doing. I learned a great deal of causal inference this way.
 3. **Cold play-through.** Someone who has never met causal inference plays it without help. Wherever they get stuck is a gap in the design, not in the player.
 4. **Fold it back.** Fixes go into the level, and anything general goes into the curriculum and the skills, so the next level starts better.
 
-The cycle is getting faster. With a finished medium level and a finished hard level as models, new levels arrive with far less to fix. The next step is a small team of playtesters across ages and backgrounds, so each level is tested by more than one beginner before it ships.
+The cycle is getting faster. With the two reference levels as models, new levels arrive with far less to fix.
 
 ## The Analytics Underneath
 
@@ -65,21 +92,23 @@ The game looks playful, but the numbers are real:
 -   **Tests that check the teaching.** Every level is tested for fairness: the right map always wins comfortably, and every trap the level sets clearly loses, so random noise can never decide a level.
 -   **Built to scale.** Each level's content is served separately from the game code, so levels can later be put behind a login without touching the game.
 
-[![A Causal Blocks level on real ONS data: England's towns drawn as small, medium and large, beside a data packet listing 1,082 towns and five variables.](../../assets/uploads/2026/10/causal-blocks-towns-level.jpg)](https://play.causalblocks.com)
+[![The Expert level on real ONS data, Better education in small towns?: an illustrated town, the step-by-step progress bar with three solutions, and the data packet listing 1,082 towns and five variables.](../../assets/uploads/2026/12/causal-blocks-towns.jpg)](https://causalblocks.com/play/)
 
 ## Inspiration
 
-The project started with a dataset. In July 2023 the ONS published [*Why do children and young people in smaller towns do better academically than those in larger towns?*](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/articles/whydochildrenandyoungpeopleinsmallertownsdobetteracademicallythanthoseinlargertowns/2023-07-25) The title asks a causal question; the article answers it with correlations. Drawing the causal map shows something else: the small-town advantage runs almost entirely through deprivation, and among equally deprived towns, larger ones come out ahead. That gap, between the question people want answered and the methods they are taught, is why I built Causal Blocks. The towns are now an expert level in the game.
+The project started with a dataset. In July 2023 the ONS published [*Why do children and young people in smaller towns do better academically than those in larger towns?*](https://www.ons.gov.uk/peoplepopulationandcommunity/educationandchildcare/articles/whydochildrenandyoungpeopleinsmallertownsdobetteracademicallythanthoseinlargertowns/2023-07-25) The title asks a causal question; the article answers it with correlations. Drawing the causal map shows something else: the small-town advantage runs almost entirely through deprivation, and among equally deprived towns, larger ones come out ahead. That gap, between the question people want answered and the methods they are taught, is why I built Causal Blocks. The towns are now an Expert level in the game.
 
 ## What's Next
 
--   **More levels.** Filling the remaining cases on the learning journey, at the pace playtesting allows.
--   **A playtesting team**, as above.
+-   **Real playtest timings.** Timing beginners through each level, so the course can say honestly how long each level takes.
+-   **An assessment.** For each course level, unseen scenarios with no hints and no running score, to check the objectives have been learned and not just played through.
+-   **A playtesting team** across ages and backgrounds, so each level is tested by more than one beginner before it ships.
 -   **The same characters, other subjects.** The cast is a way of teaching reasoning, not just statistics. The same approach could teach logical fallacies, chance and probability, or how to think about investing.
 
 ## Links
 
--   Play the game: [play.causalblocks.com](https://play.causalblocks.com)
+-   The course: [causalblocks.com/course](https://causalblocks.com/course/)
+-   Play the game: [causalblocks.com/play](https://causalblocks.com/play/)
 -   Project site: [causalblocks.com](https://causalblocks.com)
 -   Essay: [Do small towns really educate children better?](/do-small-towns-really-provide-better-education-a-uk-detective-story/)
 -   Analysis and Python library: [github.com/george-lindley/causal-blocks](https://github.com/george-lindley/causal-blocks) (open source, MIT)
