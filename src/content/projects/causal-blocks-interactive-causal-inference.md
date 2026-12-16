@@ -18,7 +18,7 @@ card:
 
 "Correlation is not causation" is one of the first things anyone learns about data. What to do instead usually isn't taught at all. Most analytics courses teach estimation in depth, then leave students with a rule of thumb: when in doubt, control for more variables. That rule can quietly change the question being answered, or create bias that wasn't there.
 
-Causal Blocks teaches the alternative, causal inference, to people who never studied statistics. The learner I picture is an adult who makes decisions from data at work: a manager reading a dashboard, a teacher reading research, anyone weighing a headline or a colleague's "this caused that". It is now a free course, **Causality for Non-Statisticians**, with the game as the way to learn it.
+Causal Blocks teaches the alternative, causal inference, to people who never studied statistics. The learner I picture is an adult who makes decisions from data at work: a manager reading a dashboard, a teacher reading research, anyone weighing a headline or a colleague's "this caused that". It now has a free syllabus, **Causality for Non-Statisticians**, with the game as the way to learn it.
 
 Every level starts with a claim that one thing causes another, and the player works out whether it holds up, catching the characters who make fake links. Those characters are the causal roles, given personalities. The Suspect is always pushing, and the Effect is the one everybody is trying to move. Around them: Mr Confounder, a puppet master who pulls two strings at once; Messenger Boy, who carries the Suspect's message to the Effect; The Doorman, who guards the door to the data; Miss Nudge, who eggs the Suspect on; and Baby Wobble, who jiggles the Effect so it's hard to read. Anyone with no part in the story is Nobody Special. A second cast stands for the ways people get fooled: Corey Lashun, the reporter who prints a correlation as a cause; Noah Lott, the expert you're meant to believe because he's an expert; Otto Complete, a robot that never says "I don't know"; and The Crowd, who all believe it because everyone else does. Players collect them all and start spotting them in their own lives.
 
@@ -37,18 +37,18 @@ The game runs to 32 levels in four tracks of eight, and all of them are playable
 
 Each level has two short mini games beside it, to practise the idea it has just introduced on made-up examples.
 
-## The Course
+## The Syllabus
 
 A game alone has no syllabus. So I wrote one: **Causality for Non-Statisticians**, at two levels, with 48 published learning objectives.
 
 -   **Level 1: Without the Maths** (21 objectives, the Easy and Medium tracks). Judging an everyday causal claim: what else could explain a link, how to test it fairly, and what a result does and doesn't show about a group and about one person. No formulas.
 -   **Level 2: Reading the Maths** (27 objectives, the Hard and Expert tracks). The same reasoning with the notation and formulas behind it.
 
-Each objective uses the standard term, followed by the course's plain name for it, and links to the pages that teach it. The objectives can be downloaded as a PDF from the course page.
+Each objective uses the standard term, followed by the game's plain name for it, and links to the levels that practise it and the idea pages that explain it. The objectives can be downloaded as a PDF from the syllabus page.
 
-[![The Causality for Non-Statisticians course page: Level 1, Without the Maths, with its numbered objectives, each linked to the idea pages that teach it, and buttons to start the level or download the objectives.](../../assets/uploads/2026/12/causal-blocks-course.jpg)](https://causalblocks.com/course/)
+[![The Causality for Non-Statisticians syllabus page: Level 1, Without the Maths, with its numbered objectives, each linked to the levels to play and the idea pages that explain it, and buttons to start the level or download the objectives.](../../assets/uploads/2026/12/causal-blocks-syllabus.jpg)](https://causalblocks.com/syllabus/)
 
-Behind the objectives are around 40 idea pages, one for each idea the course teaches, from confounding and reverse causation to Simpson's paradox and regression discontinuity. Each page explains the idea in plain words, shows the maths, and has its own mini game that plays right there on the page, then leads on to the level it belongs to.
+Behind the objectives are around 40 idea pages, one for each idea the syllabus covers, from confounding and reverse causation to Simpson's paradox and regression discontinuity. Each page explains the idea in plain words, shows the maths, and has its own mini game that plays right there on the page, then leads on to the level it belongs to.
 
 [![The Confounding idea page: a plain explanation, Mr Confounder's card, a mini game that plays on the page, and more practice below.](../../assets/uploads/2026/12/causal-blocks-idea.jpg)](https://causalblocks.com/learn/confounding/)
 
@@ -60,7 +60,7 @@ The whole game is written by a coding agent (Claude Code, running Opus 5.5). I d
 2. **The steps of a level.** With drawing working, each idea got its own screen: naming the role each block plays, then a separate screen for freezing (holding a variable fixed so you compare like with like). Before any of that, an introduction and a short animation turn the dataset into a real place in the player's mind. Each level ends with a concept-checking question: a short question that shows whether the idea landed, not just whether the answer was right.
 3. **Mini games.** Short games practise the main moves on made-up examples and keep the game from feeling samey.
 4. **Two reference levels.** I finished two levels in full first: Heavy Pokémon (now a Hard level) and the small towns (Expert). The towns level settled the console: the data packet, the collection and the controls every level shares.
-5. **The curriculum.** Then I mapped the whole game, idea by idea, to make sure everything I wanted to teach could be taught, in order, one new idea per level. That map became the course's objectives.
+5. **The curriculum.** Then I mapped the whole game, idea by idea, to make sure everything I wanted to teach could be taught, in order, one new idea per level. That map became the syllabus's objectives.
 
 In parallel, I had already reviewed 15 to 20 public datasets as Jupyter notebooks, each with candidate causal diagrams and DoWhy estimates, then matched them to the curriculum. Some are simplified to fewer variables so they stay playable.
 
@@ -100,14 +100,14 @@ The project started with a dataset. In July 2023 the ONS published [*Why do chil
 
 ## What's Next
 
--   **Real playtest timings.** Timing beginners through each level, so the course can say honestly how long each level takes.
--   **An assessment.** For each course level, unseen scenarios with no hints and no running score, to check the objectives have been learned and not just played through.
+-   **Real playtest timings.** Timing beginners through each level, so the syllabus can say honestly how long each level takes.
+-   **An assessment.** For each syllabus level, unseen scenarios with no hints and no running score, to check the objectives have been learned and not just played through.
 -   **A playtesting team** across ages and backgrounds, so each level is tested by more than one beginner before it ships.
 -   **The same characters, other subjects.** The cast is a way of teaching reasoning, not just statistics. The same approach could teach logical fallacies, chance and probability, or how to think about investing.
 
 ## Links
 
--   The course: [causalblocks.com/course](https://causalblocks.com/course/)
+-   The syllabus: [causalblocks.com/syllabus](https://causalblocks.com/syllabus/)
 -   Play the game: [causalblocks.com/play](https://causalblocks.com/play/)
 -   Project site: [causalblocks.com](https://causalblocks.com)
 -   Essay: [Do small towns really educate children better?](/do-small-towns-really-provide-better-education-a-uk-detective-story/)
