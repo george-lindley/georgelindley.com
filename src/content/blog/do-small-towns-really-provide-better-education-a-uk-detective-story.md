@@ -36,7 +36,7 @@ The ONS is careful with its words. It says town size, income deprivation and adu
 
 But the headline asks *why*, and a comparison of averages cannot answer a why question. It cannot separate what size does from what comes along with size.
 
-What comes along with size, in post-industrial England, is deprivation. 32% of small towns fall in the higher-deprivation band, against 69% of large towns. And the deprivation gap in attainment: 5.18 points, 1.43 standard deviations — is about four times larger than the biggest town-size gap. The headline is mostly measuring wealth while pointing at geography.
+What comes along with size, in post-industrial England, is deprivation. 32% of small towns fall in the higher-deprivation band, against 69% of large towns. And the deprivation gap in attainment: 5.18 points, 1.43 standard deviations, is about four times larger than the biggest town-size gap. The headline is mostly measuring wealth while pointing at geography.
 
 ![Stacked bar chart: share of towns in each income-deprivation band. Higher deprivation covers 32% of small towns, 48% of medium towns and 69% of large towns.](../../assets/uploads/2026/09/02-deprivation-by-size.png)
 
@@ -58,7 +58,7 @@ I have a Masters in Business Analytics. It was a good degree; I use it. It cover
 
 Somewhere in there I absorbed a rule that was never stated outright but was implied by every assignment: **when in doubt, control for more things.** Put the covariates in. Watch adjusted R² rise. More controls means fewer lurking variables, means a more defensible estimate. Rigour, operationalised as column count.
 
-Do that here — region, deprivation, coastal, university, adult qualifications, all in — and the town-size coefficient flips to **+0.59**, with p = 0.048. Large towns are better. It looks like the careful answer, and it is the kind of number that gets written up as a finding.
+Do that here (region, deprivation, coastal, university, adult qualifications, all in) and the town-size coefficient flips to **+0.59**, with p = 0.048. Large towns are better. It looks like the careful answer, and it is the kind of number that gets written up as a finding.
 
 That rule is not merely incomplete. It is wrong in two separate ways, and the second one is genuinely alarming.
 
@@ -82,7 +82,7 @@ The fix was not to be more careful. It was to delete the option: work out what e
 
 The first failure is subtle. This one should change how you work.
 
-Take a graph where two hidden causes exist: `U1` affects `X` and `M`; `U2` affects `M` and `Y`. And crucially, **there is no arrow from `X` to `Y` at all** — the true effect is exactly zero, by construction.
+Take a graph where two hidden causes exist: `U1` affects `X` and `M`; `U2` affects `M` and `Y`. And crucially, **there is no arrow from `X` to `Y` at all**: the true effect is exactly zero, by construction.
 
 Simulate 40,000 rows and regress:
 
@@ -94,9 +94,9 @@ Adjusted (Y ~ X + M)    : -0.201   ← invented from nothing
 
 The naive regression gets it right. **Adding a control variable makes a correct answer wrong.**
 
-`M` is a **collider** — two arrows point into it. Colliders block the paths they sit on, so `X` and `Y` start out unassociated, which is exactly what the naive regression reports. Conditioning on a collider *opens* that path. Once you hold `M` fixed, learning `U1` tells you about `U2`, and that manufactured association propagates into a spurious link between `X` and `Y`.
+`M` is a **collider**: two arrows point into it. Colliders block the paths they sit on, so `X` and `Y` start out unassociated, which is exactly what the naive regression reports. Conditioning on a collider *opens* that path. Once you hold `M` fixed, learning `U1` tells you about `U2`, and that manufactured association propagates into a spurious link between `X` and `Y`.
 
-The everyday version: suppose talent and looks are independent in the population, but either one can get you into Hollywood. Among *actors*, the two will be negatively correlated — a talentless actor who made it probably got there on looks. The correlation is pure artefact of looking only at people who got in. Conditioning on the collider created it. Statisticians call this Berkson's paradox, or selection bias, and it is the reason "we only had data on people who signed up" is a sentence that should stop a meeting.
+The everyday version: suppose talent and looks are independent in the population, but either one can get you into Hollywood. Among *actors*, the two will be negatively correlated: a talentless actor who made it probably got there on looks. The correlation is pure artefact of looking only at people who got in. Conditioning on the collider created it. Statisticians call this Berkson's paradox, or selection bias, and it is the reason "we only had data on people who signed up" is a sentence that should stop a meeting.
 
 You cannot detect any of this in the output. The fit looks fine. R² improves. Every diagnostic is unremarkable. "Control for everything" throws in the colliders along with the confounders, and nothing warns you. The only way to know is to have written down what causes what, *before* fitting anything.
 
@@ -104,7 +104,7 @@ You cannot detect any of this in the output. The fit looks fine. R² improves. E
 
 ## 3\. Causation: the real story[](https://github.com/george-lindley/causal-blocks/blob/main/essay/causality-belongs-in-the-curriculum.md#3-causation-the-real-story)
 
-Here is the same statistical operation — add a variable to a regression — with three different consequences:
+Here is the same statistical operation (add a variable to a regression) with three different consequences:
 
 | The variable is a… | Adjusting for it… |
 | --- | --- |
@@ -112,16 +112,16 @@ Here is the same statistical operation — add a variable to a regression — wi
 | **Mediator** | changes which question you answered. |
 | **Collider** | creates bias that was not there. Never do it. |
 
-The data cannot tell you which case you are in. All three produce correlations that look identical in the matrix. What distinguishes them is the causal structure, and causal structure does not live in the data — it comes from domain knowledge, written down and defended before you fit anything.
+The data cannot tell you which case you are in. All three produce correlations that look identical in the matrix. What distinguishes them is the causal structure, and causal structure does not live in the data. It comes from domain knowledge, written down and defended before you fit anything.
 
-The field has a word for this and I did not learn it: **identification.** Not "what estimate do I get" but "is the quantity I want recoverable at all from the data I have, under assumptions I am willing to state out loud?" It is a question about your assumptions, answerable before any data is loaded, and it can fail — telling you that no amount of modelling will get you what you want.
+The field has a word for this and I did not learn it: **identification.** Not "what estimate do I get" but "is the quantity I want recoverable at all from the data I have, under assumptions I am willing to state out loud?" It is a question about your assumptions, answerable before any data is loaded, and it can fail, telling you that no amount of modelling will get you what you want.
 
 Judea Pearl's **backdoor criterion** gives the actual rule: adjust for a set of variables that blocks every non-causal path from treatment to outcome, without opening any new ones. Note that it is a statement about a *graph*. Not about a dataframe, a p-value, or a fit statistic.
 
 For the towns, the graph I would defend is short. Region shapes both town size and deprivation, so it is a confounder. Town size affects deprivation, and deprivation affects attainment, so deprivation is a mediator. Draw that, and the graph tells you what to estimate and what each estimate means:
 
 -   The **total effect** of being a large rather than a small town is **−1.28 points**. Adjust for region, and nothing else. This is the honest version of the ONS comparison.
--   That total splits in two. **−1.99 points flow through deprivation.** The **direct effect** — the answer to "what if every town were equally deprived?", is **+0.70 points**, in favour of large towns.
+-   That total splits in two. **−1.99 points flow through deprivation.** The **direct effect**, the answer to "what if every town were equally deprived?", is **+0.70 points**, in favour of large towns.
 
 ![Causal graph of the deprivation story: Region affects Town size and Deprivation; Town size affects Education score directly and through Deprivation, the mediator; Coastal affects Deprivation.](../../assets/uploads/2026/09/dag-deprivation-story.png)
 
@@ -140,7 +140,7 @@ That asymmetry is itself something the causal framework makes visible. A regress
 
 Every field has gaps. This one is different because of what the degree is *for*.
 
-Business analytics is not a descriptive discipline. Nobody commissions an analysis to learn that two things correlate. They commission it to decide something: whether to run the campaign, change the pricing, fund the programme, open in the smaller market. Every one of those is a question about what happens *if we intervene* — and questions about intervention have a different mathematical form from questions about association. That is the entire point of the do-operator.
+Business analytics is not a descriptive discipline. Nobody commissions an analysis to learn that two things correlate. They commission it to decide something: whether to run the campaign, change the pricing, fund the programme, open in the smaller market. Every one of those is a question about what happens *if we intervene*, and questions about intervention have a different mathematical form from questions about association. That is the entire point of the do-operator.
 
 We were trained on tools that answer the second kind of question, and pointed at jobs that consist almost entirely of the first kind. The gap gets filled with folk methodology: control for everything, cite the p-value, add a "correlation is not causation" disclaimer, and then write recommendations that are causal anyway because that is what was asked for.
 
@@ -160,7 +160,7 @@ Back to the towns.
 
 Identical dataset. Identical correlation. Opposite implications. The only thing separating them is a causal structure that has to be argued for, made explicit, and exposed so someone can disagree with it.
 
-I would not have known to ask which one I had. That is what I mean when I say causality belongs in the curriculum — not as an advanced elective for people who have finished the real material, but as the thing that decides whether the real material answers the question you were hired to answer.
+I would not have known to ask which one I had. That is what I mean when I say causality belongs in the curriculum: not as an advanced elective for people who have finished the real material, but as the thing that decides whether the real material answers the question you were hired to answer.
 
 **You can try all three readings yourself at [causalblocks.com](https://causalblocks.com/):** draw the graph, and watch the estimate change as the arrows do.
 

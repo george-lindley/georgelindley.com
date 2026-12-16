@@ -86,7 +86,7 @@ a:hover { text-decoration-color: var(--accent); }
 .meta { color: var(--muted); font-size: var(--step--1); }
 
 /* ---------------------------------------------------------------------------
-   Page transitions (cross-document View Transitions — no JS)
+   Page transitions (cross-document View Transitions, no JS)
    Browsers without support simply navigate normally.
    --------------------------------------------------------------------------- */
 @view-transition { navigation: auto; }
