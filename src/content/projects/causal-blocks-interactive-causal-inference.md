@@ -1,6 +1,6 @@
 ---
-title: "Causal Blocks: A Causal Inference Game and Course, Built with AI"
-description: "Causality for Non-Statisticians: a free course and game that teaches causal inference to people who make decisions from data but never studied statistics. Built with a coding agent, designed through playtesting, with 48 published learning objectives."
+title: "Causal Blocks: A Causal Inference Syllabus and Game, Built with AI"
+description: "Causality for Non-Statisticians: a free syllabus and game that teach causal inference to people who make decisions from data but never studied statistics. Built with a coding agent, designed through playtesting, with 48 published learning objectives."
 pubDate: 2026-09-29
 updated: 2026-12-16
 categories: ["AI","Analytics","Education"]
@@ -10,7 +10,7 @@ banner: "../../assets/uploads/2026/12/causal-blocks-hero.jpg"
 card:
   role: "Claude Code, DoWhy, JavaScript"
   problem: "Most people who make decisions from data never studied statistics, and as AI writes more of the answers, telling cause from coincidence matters more. Almost nobody is taught it."
-  action: "So I built Causality for Non-Statisticians: a game of 32 levels and a course with 48 published learning objectives. A coding agent writes the code; I design the learning by playtesting."
+  action: "So I built Causality for Non-Statisticians: a syllabus of 48 published learning objectives and a game of 32 levels. A coding agent writes the code; I design the learning by playtesting."
   outcome: "All 32 levels are playable, with a kids' track alongside, and a new level takes minutes to generate, so the real work is playtesting."
 ---
 
