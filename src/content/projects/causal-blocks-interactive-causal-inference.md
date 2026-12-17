@@ -1,6 +1,6 @@
 ---
 title: "Causal Blocks: A Causal Inference Syllabus and Game, Built with AI"
-description: "Causality for Non-Statisticians: a free syllabus and game that teach causal inference to people who make decisions from data but never studied statistics. Built with a coding agent, designed through playtesting, with 48 published learning objectives."
+description: "Causality for Non-Statisticians: a free syllabus and game that teach causal inference to people who make decisions from data but never studied statistics. Built with a coding agent, designed through playtesting, with 49 published learning objectives."
 pubDate: 2026-09-29
 updated: 2026-12-16
 categories: ["AI","Analytics","Education"]
@@ -10,7 +10,7 @@ banner: "../../assets/uploads/2026/12/causal-blocks-hero.jpg"
 card:
   role: "Claude Code, DoWhy, JavaScript"
   problem: "Most people who make decisions from data never studied statistics, and as AI writes more of the answers, telling cause from coincidence matters more. Almost nobody is taught it."
-  action: "So I built Causality for Non-Statisticians: a syllabus of 48 published learning objectives and a game of 32 levels. A coding agent writes the code; I design the learning by playtesting."
+  action: "So I built Causality for Non-Statisticians: a syllabus of 49 published learning objectives and a game of 32 levels. A coding agent writes the code; I design the learning by playtesting."
   outcome: "All 32 levels are playable, with a kids' track alongside, and a new level takes minutes to generate, so the real work is playtesting."
 ---
 
@@ -39,14 +39,14 @@ Each level has two short mini games beside it, to practise the idea it has just 
 
 ## The Syllabus
 
-A game alone has no syllabus. So I wrote one: **Causality for Non-Statisticians**, at two levels, with 48 published learning objectives.
+A game alone has no syllabus. So I wrote one: **Causality for Non-Statisticians**, in two parts, with 49 published learning objectives.
 
--   **Level 1: Without the Maths** (21 objectives, the Easy and Medium tracks). Judging an everyday causal claim: what else could explain a link, how to test it fairly, and what a result does and doesn't show about a group and about one person. No formulas.
--   **Level 2: Reading the Maths** (27 objectives, the Hard and Expert tracks). The same reasoning with the notation and formulas behind it.
+-   **Part 1: Judging causal claims** (21 objectives, levels 1 to 16: the Easy and Medium tracks). Judging an everyday causal claim: what else could explain a link, how to test it fairly, and what a result does and doesn't show about a group and about one person. No formulas.
+-   **Part 2: Reading causal arguments** (28 objectives, levels 17 to 32: the Hard and Expert tracks). Following a causal argument written in notation: reading the formulas an analyst writes, saying which question each one answers, and recognising the designs and traps behind well-known studies. No algebra: every formula is read, never derived.
 
-Each objective uses the standard term, followed by the game's plain name for it, and links to the levels that practise it and the idea pages that explain it. The objectives can be downloaded as a PDF from the syllabus page.
+Each objective uses the standard term, followed by the game's plain name for it, and links to the idea pages that explain it. Playing all 32 levels covers every objective and earns a certificate of completion. The syllabus can be downloaded as a PDF.
 
-[![The Causality for Non-Statisticians syllabus page: Level 1, Without the Maths, with its numbered objectives, each linked to the levels to play and the idea pages that explain it, and buttons to start the level or download the objectives.](../../assets/uploads/2026/12/causal-blocks-syllabus.jpg)](https://causalblocks.com/syllabus/)
+[![The Causality for Non-Statisticians syllabus page: Part 1, Judging causal claims, with its numbered objectives, each linked to the idea pages that explain it, and a button to start the part.](../../assets/uploads/2026/12/causal-blocks-syllabus.jpg)](https://causalblocks.com/syllabus/)
 
 Behind the objectives are around 40 idea pages, one for each idea the syllabus covers, from confounding and reverse causation to Simpson's paradox and regression discontinuity. Each page explains the idea in plain words, shows the maths, and has its own mini game that plays right there on the page, then leads on to the level it belongs to.
 
@@ -101,7 +101,7 @@ The project started with a dataset. In July 2023 the ONS published [*Why do chil
 ## What's Next
 
 -   **Real playtest timings.** Timing beginners through each level, so the syllabus can say honestly how long each level takes.
--   **An assessment.** For each syllabus level, unseen scenarios with no hints and no running score, to check the objectives have been learned and not just played through.
+-   **An assessment.** For each part of the syllabus, unseen scenarios with no hints and no running score, to check the objectives have been learned and not just played through.
 -   **A playtesting team** across ages and backgrounds, so each level is tested by more than one beginner before it ships.
 -   **The same characters, other subjects.** The cast is a way of teaching reasoning, not just statistics. The same approach could teach logical fallacies, chance and probability, or how to think about investing.
 
