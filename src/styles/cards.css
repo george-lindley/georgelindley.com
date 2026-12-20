@@ -1,3 +1,8 @@
+/* The panel a drawing sits in. The drawing shows at its own size (520px across, every node and label the same on
+   every page) and only shrinks when the panel is narrower than that, on phones. */
+.drawn { display: grid; place-items: center; background: radial-gradient(circle, #dddad4 1.2px, transparent 1.4px) 0 0 / 20px 20px, #f8f7f5; }
+.drawn > svg { max-width: 520px; }
+
 /* Drawn blog cards and banners (markup from lib/cards.ts): the arrows draw in, then the verdict lands.
    The nodes don't animate, so the picture stays whole while a card grows into its post's banner. */
 .link .reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: card-draw 0.7s var(--ease) forwards; animation-delay: calc(0.35s + var(--i) * 0.14s); }

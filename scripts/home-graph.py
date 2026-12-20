@@ -7,22 +7,18 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 from importlib import import_module
 pics = import_module("card-pictograms")
+R, LABEL, CLAIM, LINK, RING, GAP = pics.R, pics.LABEL, pics.CLAIM, pics.LINK, pics.RING, pics.GAP
 
-W, H = 270, 660
-R = 25                          # node radius
-LABEL = 14                      # just under body size; colour is inherited from the page's body text
-CLAIM, LINK = ("#E8944A", 2), ("#a9a6a0", 1.25)
-RING = {True: CLAIM, False: ("#bdbab4", 1.25)}
-HEAD = 1.25                     # arrowhead scale: 10 units long, the same for every line
-GAP = 6                         # space between an arrow and the rings
+W, H = 420, 740
+HEAD = 1.4                      # arrowhead scale, the same as HEAD in src/lib/cards.ts
 
 # id: (x, y), pictogram, label, on the orange path?, label side
 NODES = {
-    "edu": ((27, 27), "cap", "Education data", True, "right"),
-    "lab": ((212, 138), "briefcase", "Labour market", False, "above"),
-    "ana": ((44, 262), "chart", "Analytics", True, "right"),
-    "gen": ((220, 432), "chat", "GenAI products", True, "left"),
-    "dec": ((70, H - 27), "signpost", "Better decisions", True, "right"),
+    "edu": ((37, 37), "cap", "Education data", True, "right"),
+    "lab": ((362, 166), "briefcase", "Labour market", False, "above"),
+    "ana": ((82, 320), "chart", "Analytics", True, "right"),
+    "gen": ((382, 506), "chat", "GenAI products", True, "left"),
+    "dec": ((150, H - 37), "signpost", "Better decisions", True, "right"),
 }
 EDGES = [("edu", "ana", CLAIM), ("lab", "ana", LINK), ("ana", "gen", CLAIM), ("gen", "dec", CLAIM)]
 
@@ -44,7 +40,7 @@ def node(i, key):
     colour, width = RING[hot]
     lx, ly, anchor = {"right": (x + R + 11, y + 5, "start"), "left": (x - R - 11, y + 5, "end"), "above": (x, y - R - 11, "middle")}[side]
     return (f'<g class="node" style="--i:{i}"><circle cx="{x}" cy="{y}" r="{R}" fill="#ffffff" stroke="{colour}" stroke-width="{width}"/>'
-            f'<g transform="translate({x} {y}) scale({R / 32:.2f})">{pics.GROUP.format(pics.ICONS[icon])}</g>'
+            f'<g transform="translate({x} {y})">{pics.GROUP.format(pics.ICONS[icon])}</g>'
             f'<text x="{lx}" y="{ly}" text-anchor="{anchor}" font-size="{LABEL}" fill="currentColor">{label}</text></g>')
 
 

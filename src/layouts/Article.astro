@@ -37,8 +37,8 @@ const ogImage = cover
   ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src
   : `/og/${section === 'blog' ? 'blog' : 'project'}/${seed}.png`; // generated at build, see pages/og/
 // A wide banner image is cropped to nothing on a phone, so phones get the cover instead.
-// Blog posts with a drawn card show it, uncropped, as the banner.
-const drawn = section === 'blog' && !cover ? cardSvg(seed, { wide: true }) : undefined;
+// Blog posts with a drawn card show it as the banner.
+const drawn = section === 'blog' && !cover ? cardSvg(seed) : undefined;
 const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })).src : undefined;
 ---
 <Base title={title} description={description} section={section} image={ogImage} type="article" footerSignup={section !== 'blog'}>
@@ -81,7 +81,8 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
 </Base>
 
 <style>
-  .banner { aspect-ratio: 32 / 9; overflow: hidden; background: var(--tint); border-bottom: 1px solid var(--rule); }
+  .banner { aspect-ratio: 32 / 9; overflow: hidden; border-bottom: 1px solid var(--rule); }
+  .banner:not(.drawn) { background: var(--tint); }
   .banner :global(img), .banner :global(svg) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .inner { padding: 2.5rem var(--gutter) 5rem; }
   /* Centre the reading column (and anything after it) in the content area. */
@@ -94,7 +95,7 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
   .meta { margin: 0; }
   .live { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
   .banner :global(picture) { display: contents; }
-  .banner.drawn { aspect-ratio: auto; } /* the drawing's own 640:230 */
+  .banner.drawn { aspect-ratio: auto; padding-block: 2rem; }
   .banner.drawn :global(svg) { height: auto; }
   @media (max-width: 40rem) {
     .banner { aspect-ratio: 16 / 7; }

@@ -3,14 +3,13 @@
 // (styles/cards.css). The files stay plain drawings; everything the animation needs is added here at build time.
 const cards = import.meta.glob<string>('../assets/cards/*.svg', { query: '?raw', import: 'default', eager: true });
 
-/** The post's drawn card, or undefined. `wide` shows the full 640-unit drawing (for the post banner) instead of the card crop. */
-export function cardSvg(postId: string, { wide = false } = {}): string | undefined {
+/** The post's drawn card, or undefined. The panel's background comes from the page, so the drawing can sit in a panel of any shape. */
+export function cardSvg(postId: string): string | undefined {
   const svg = cards[`../assets/cards/${postId}.svg`];
-  if (!svg) return undefined;
-  const animated = animate(svg, postId);
-  return wide ? animated.replace('viewBox="60 0 520 230"', 'viewBox="0 0 640 230"') : animated;
+  return svg && animate(svg.replace(BACKGROUND, ''), postId);
 }
 
+const BACKGROUND = /<rect width="640" height="230"[^>]*\/>/g;
 // The spec's link colours. Only links are paths in these colours, so they identify the arrows.
 const LINK = /<path d="([^"]+)" stroke="(#a9a6a0|#E8944A)" stroke-width="([\d.]+)"[^>]*\/>/g;
 // The spec's two verdict marks: a pill with a figure in it, or a small circle with a cross or tick.
@@ -32,7 +31,7 @@ function animate(svg: string, id: string): string {
 }
 
 /** One arrowhead size for every link, however thick its line (SVG markers would grow with the line). */
-const HEAD = 1.75;
+const HEAD = 1.4;
 
 /** The arrowhead as its own shape, so it can wait for its line to arrive. Its tip sits where the file's marker put it. */
 function head(d: string, colour: string, width: string): string {

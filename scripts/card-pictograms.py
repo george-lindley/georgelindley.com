@@ -1,7 +1,9 @@
 # The pictogram set for the blog card images (src/assets/cards/*.svg; spec: blog card handoff).
 # One rule for every icon: drawn inside a 32 x 32 box centred on the node, solid colour fills, a 2 px #2b2b2b
 # outline with round caps and joins, and dark detail marks on top. Orange is reserved for the claim, so never used here.
-#   python3 scripts/card-pictograms.py   rewrites the pictogram inside every node of the card SVGs, by node position.
+#   python3 scripts/card-pictograms.py   applies the shared sizes below to every card drawing: rings, pictograms,
+#   arrows and labels are redone around the node centres. Run scripts/home-graph.py after changing a size too.
+import math
 import re
 from pathlib import Path
 
@@ -33,7 +35,14 @@ ICONS = {
     "signpost": '<path d="M0 -14 V14"/><path d="M0 -11 H11 L15 -7 L11 -3 H0 Z" fill="#5fcfc0"/><path d="M0 0 H-11 L-15 4 L-11 8 H0 Z" fill="#a98cf0"/>',
 }
 
-GROUP = '<g fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{}</g>'
+# The sizes every diagram shares (homepage, cards, banners). One unit is one screen pixel: the site shows all of them 1:1.
+R = 35                                              # node radius
+LABEL = 15                                          # body text size
+CLAIM, LINK = ("#E8944A", 2), ("#a9a6a0", 1.25)     # colour, line width
+RING = {True: CLAIM, False: ("#bdbab4", 1.25)}      # on the claim's path, or not
+GAP = 6                                             # between an arrow and the rings
+
+GROUP = f'<g transform="scale({R / 32:.3f})" fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{}}</g>'
 
 # Which pictogram sits at which node, per card (node centres from the card's translate()).
 CARDS = {
@@ -42,18 +51,48 @@ CARDS = {
     "do-small-towns-really-provide-better-education-a-uk-detective-story": {(130, 126): "houses", (320, 126): "coin", (510, 126): "cap"},
 }
 
+NODE = re.compile(r'<g transform="translate\((\d+) (\d+)\)"><circle r="\d+"[^>]*stroke="(#\w+)"[^>]*/><g [^>]*fill="none"[^>]*>.*?</g></g>')
+ARROW = re.compile(r'<path d="([^"]+)" stroke="(#E8944A|#a9a6a0)" stroke-width="[\d.]+"([^>]*)/>')
+TEXT = re.compile(r'<text x="(\d+)" y="(\d+)" text-anchor="(start|middle)" font-size="\d+" fill="currentColor">')
+
+
+def resize(svg, icons):
+    """One card drawing with every node, arrow and label at the shared sizes."""
+    centres = [(int(x), int(y)) for x, y, _ in NODE.findall(svg)]
+    assert sorted(centres) == sorted(icons), centres
+    nearest = lambda x, y: min(centres, key=lambda c: math.dist(c, (x, y)))
+
+    def node(m):
+        colour, width = RING[m[3] == CLAIM[0]]
+        return (f'<g transform="translate({m[1]} {m[2]})"><circle r="{R}" fill="#ffffff" stroke="{colour}" stroke-width="{width}"/>'
+                f'{GROUP.format(ICONS[icons[int(m[1]), int(m[2])]])}</g>')
+
+    def arrow(m):
+        d, colour, rest = m.groups()
+        width = dict([CLAIM, LINK])[colour]
+        n = [float(v) for v in re.findall(r"-?[\d.]+", d)]
+        a, b = nearest(*n[:2]), nearest(*n[-2:])
+        tip = 2 * width if "marker-end" in rest else 0      # an arrowhead's point sits this far past its line
+        def off(c, towards, dist):
+            k = dist / math.dist(c, towards)
+            return f"{c[0] + (towards[0] - c[0]) * k:.1f} {c[1] + (towards[1] - c[1]) * k:.1f}"
+        if "Q" in d:                                        # a curve leaves and arrives at its own angle
+            d = f"M{off(a, n[:2], R + GAP)} Q{n[2]:g} {n[3]:g} {off(b, n[-2:], R + GAP + tip)}"
+        else:
+            d = f"M{off(a, b, R + GAP)} L{off(b, a, R + GAP + tip)}"
+        return f'<path d="{d}" stroke="{colour}" stroke-width="{width}"{rest}/>'
+
+    def text(m):
+        x, y, anchor = int(m[1]), int(m[2]), m[3]
+        cx, cy = nearest(x, y)
+        x, y = (cx + R + 12, cy + 5) if anchor == "start" else (x, cy + R + 21)
+        return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{LABEL}" fill="currentColor">'
+
+    return TEXT.sub(text, ARROW.sub(arrow, NODE.sub(node, svg)))
+
+
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent.parent / "src/assets/cards"
-    node = re.compile(r'(<g transform="translate\((\d+) (\d+)\)"><circle r="\d+"[^>]*/>)<g fill="none"[^>]*>.*?</g></g>')
     for name, icons in CARDS.items():
-        path = root / f"{name}.svg"
-        svg = path.read_text()
-        seen = []
-        def swap(m):
-            at = (int(m[2]), int(m[3]))
-            seen.append(at)
-            return m[1] + GROUP.format(ICONS[icons[at]]) + "</g>"
-        svg = node.sub(swap, svg)
-        assert sorted(seen) == sorted(icons), (name, seen)
-        path.write_text(svg)
-        print(name, len(seen), "nodes")
+        path = Path(__file__).resolve().parent.parent / f"src/assets/cards/{name}.svg"
+        path.write_text(resize(path.read_text(), icons))
+        print(name)
