@@ -1,5 +1,5 @@
 ---
-title: "Does AI really lower exam scores by 20%?"
+title: "Does AI make students worse, or does skipping homework?"
 description: "A study of 26,811 Chinese students is being shared as proof that AI cuts exam scores by a fifth. The effect is bigger than anything homework itself is known to do, the students chose AI themselves, and the better claim is a simpler one: doing less homework costs you."
 pubDate: 2026-12-20
 categories: ["Data Analytics","Education"]
