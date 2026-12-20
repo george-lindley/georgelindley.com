@@ -5,6 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from './Base.astro';
 import CausalMotif from '../components/CausalMotif.astro';
 import GraphCover from '../components/GraphCover.astro';
+import { cardSvg } from '../lib/cards';
 import type { GraphSpec } from '../lib/graph';
 import Icon from '../components/Icon.astro';
 import Signup from '../components/Signup.astro';
@@ -34,11 +35,15 @@ const ogImage = cover
   ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src
   : `/og/${section === 'blog' ? 'blog' : 'project'}/${seed}.png`; // generated at build, see pages/og/
 // A wide banner image is cropped to nothing on a phone, so phones get the cover instead.
+// Blog posts with a drawn card show it, uncropped, as the banner.
+const drawn = section === 'blog' && !cover ? cardSvg(seed, { wide: true }) : undefined;
 const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })).src : undefined;
 ---
 <Base title={title} description={description} section={section} image={ogImage} type="article" footerSignup={section !== 'blog'}>
   <article>
-    <div class="banner">
+    {drawn
+      ? <div class="banner drawn" style={`view-transition-name:${transitionName}; view-transition-class: morph`} set:html={drawn} />
+      : <div class="banner">
       {cover
         ? <picture>
             {phoneCover && <source media="(max-width: 40rem)" srcset={phoneCover} />}
@@ -47,7 +52,7 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
         : graph
           ? <GraphCover {graph} width={1600} height={450} {transitionName} />
           : <CausalMotif seed={seed} width={1600} height={450} transitionName={transitionName} />}
-    </div>
+    </div>}
     <div class="inner">
       <header>
         <a class="back" href={back.href}><Icon name="arrow-left" size={14} /> {back.label}</a>
@@ -87,6 +92,8 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
   .meta { margin: 0; }
   .live { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
   .banner :global(picture) { display: contents; }
+  .banner.drawn { aspect-ratio: auto; } /* the drawing's own 640:230 */
+  .banner.drawn :global(svg) { height: auto; }
   @media (max-width: 40rem) {
     .banner { aspect-ratio: 16 / 7; }
     /* Screenshots are shown whole on phones (at their own shape, capped in height) rather than cropped. */

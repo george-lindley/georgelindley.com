@@ -2,15 +2,14 @@
 import { Image } from 'astro:assets';
 import CausalMotif from './CausalMotif.astro';
 import GraphCover from './GraphCover.astro';
+import { cardSvg } from '../lib/cards';
 import { postUrl, formatDate, readingMinutes, type Post } from '../lib/content';
 
 interface Props { post: Post }
 const { post } = Astro.props;
 const { title, description, pubDate, cover, graph, draft } = post.data;
 const vt = `post-${post.id}`;
-// Hand-drawn card images (src/assets/cards/<post id>.svg, see the blog card spec): inlined so they use the site font.
-const cards = import.meta.glob<string>('../assets/cards/*.svg', { query: '?raw', import: 'default', eager: true });
-const card = cards[`../assets/cards/${post.id}.svg`];
+const card = cardSvg(post.id);
 ---
 <article class="card">
   <a class="graph-host" href={postUrl(post)}>
