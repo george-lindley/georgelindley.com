@@ -42,11 +42,11 @@ What it can't cancel is something that changed in the same month. And the likely
 -   **Something happened at home.** Less time and energy for school.
 -   **The work got harder.** A new topic they struggled with sent them to AI for help.
 
-![Causal map: "Switching off", not measured, points to both "Starts AI this month" and "Exam score falls". The arrow from starting AI to the fall is dashed: it's the claim in question.](../../assets/uploads/2026/12/ai-penalty-2-same-month.png)
-
 Each is a [confounder](https://causalblocks.com/learn/confounding/): a third thing that causes both AI use and falling scores. None is in the data.
 
-There's also a flagrant problem with the timeline itself. The chart is lined up on the month each student says they started, recalled in a single survey up to three years later, after their grades were known. If students whose marks slipped remember that time as when they started AI, the chart would show exactly this pattern: flat until the reported month, then a drop.
+![Causal map: "Switching off", not measured, points to both "Starts AI this month" and "Exam score falls". The arrow from starting AI to the fall is dashed: it's the claim in question.](../../assets/uploads/2026/12/ai-penalty-2-same-month.png)
+
+There's also a more basic problem with the timeline itself. The chart is lined up on the month each student says they started, recalled in a single survey in June 2025, as much as two years and eight months later, after their grades were known. If students whose marks slipped remember that time as when they started AI, the chart would show exactly this pattern: flat until the reported month, then a drop.
 
 ## A better claim
 
