@@ -6,8 +6,8 @@ import { getPosts } from '../../lib/content';
 
 const posts = await getPosts();
 ---
-<Base title="Blog" section="blog" description="Writing on causal inference, data analytics, AI and education.">
-  <PageShell title="Blog" lead="Writing on causal inference, data analytics, AI and education.">
+<Base title="Claims Under Investigation" section="blog" description="Causal claims about education, checked with causal inference.">
+  <PageShell title="Claims Under Investigation" lead="Causal claims about education, checked with causal inference.">
     <div class="grid">
       {posts.map((post) => <PostCard post={post} />)}
     </div>
