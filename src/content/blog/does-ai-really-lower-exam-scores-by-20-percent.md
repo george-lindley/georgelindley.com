@@ -10,7 +10,17 @@ graph:
 
 A number is doing the rounds on LinkedIn: students who use AI score 20% lower in their exams. It comes from a working paper by David Strömberg, Victor Lei and Yanhui Wu, [*The Generative AI Learning Penalty*](https://conference.nber.org/conf_papers/f240545.pdf), published in June 2026 and [widely reported](https://www.aljazeera.com/economy/2026/9/2/faster-homework-poor-exam-results-what-ai-is-doing-to-students-learning) since. The message people take from it is simple: use AI and become dumber.
 
-I work with schools and universities on how they use AI, so it's a claim I expect to hear in meetings. Before I repeat it, I want to know how big it is, what caused it, and what it actually says.
+I work with schools and universities on how they use AI, so it's a claim I expect to hear in meetings. Before I repeat it, I want to know what the study found, how big the effect is, what caused it, and what it actually says.
+
+## What the study found
+
+The data is unusually good. The education bureau of one county in central China shared 30 months of records for 26,811 secondary students, nine in ten of the county's total: monthly closed-book exams, weekly homework scores, and how long each homework took on the school's online platform. In June 2025, a survey asked every student which month they first used generative AI. One in five never had.
+
+This is the paper's main chart, redrawn:
+
+![Line chart of monthly exam scores, where 100 is each group's score before AI, by months since the student says they started using AI, from 10 months before to 10 after. Students who never used AI stay flat at about 100 to 101 throughout. Students who started AI track them closely until the reported start month, then fall steeply over five months to about 81, a gap of about 20%, and stay there.](../../assets/uploads/2026/12/ai-penalty-exam-scores.png)
+
+Before the month they say they started, the students who went on to use AI and the students who never did move together. Afterwards, the AI students fall for five months, then level off about 20% lower. Over the same months their homework went the other way: homework scores up 18%, time spent on homework down by a third.
 
 ## 20% is massive
 
@@ -25,16 +35,6 @@ So the two numbers can be compared, roughly. Effect sizes from different studies
 And these students didn't stop doing homework. They spent about a third less time on it: around 20 minutes less per assignment, or 2.2 to 2.8 hours a week. But they study 42 to 44 hours a week in all, 35 of them in class. So, by the authors' own sum, the cut is "a 5–6 percent reduction in total weekly study time. This is small compared to the 20 percent reduction in exam scores."
 
 A fall more than twice the size of homework's whole effect, from a small cut in study time, warrants a closer look.
-
-## What the study found
-
-The data is unusually good. The education bureau of one county in central China shared 30 months of records for 26,811 secondary students, nine in ten of the county's total: monthly closed-book exams, weekly homework scores, and how long each homework took on the school's online platform. In June 2025, a survey asked every student which month they first used generative AI. One in five never had.
-
-This is the paper's main chart, redrawn:
-
-![Line chart of monthly exam scores, where 100 is each group's score before AI, by months since the student says they started using AI, from 10 months before to 10 after. Students who never used AI stay flat at about 100 to 101 throughout. Students who started AI track them closely until the reported start month, then fall steeply over five months to about 81, a gap of about 20%, and stay there.](../../assets/uploads/2026/12/ai-penalty-exam-scores.png)
-
-Before the month they say they started, the students who went on to use AI and the students who never did move together. Afterwards, the AI students fall for five months, then level off about 20% lower.
 
 ## Who chose to use AI?
 
