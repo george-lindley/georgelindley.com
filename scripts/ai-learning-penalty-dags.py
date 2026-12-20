@@ -67,7 +67,7 @@ MAPS = {
         {"u": {"name": "Self-discipline,\nhome, habits", "hidden": True, "role": "confounder", "at": (290, 76)},
          "t": T((50, 226)), "y": Y((530, 226))},
         [("u", "t"), ("u", "y"), ("t", "y", True)], (780, 330)),
-    "2-same-month": ("Problem 1: something changes in the same month",
+    "2-same-month": ("What changes in the month a student starts AI?",
         {"u": {"name": "Switching off\n(not measured)", "hidden": True, "role": "confounder", "at": (290, 76)},
          "t": T((50, 226), "Starts AI\nthis month"), "y": Y((530, 226), "Exam score\nfalls")},
         [("u", "t"), ("u", "y"), ("t", "y", True)], (780, 330)),

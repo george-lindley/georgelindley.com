@@ -28,9 +28,9 @@ A 20% drop is huge. A student starting in the middle of their year group would e
 
 Yet these students didn't stop doing homework. They cut it by 2 to 3 hours a week, which the authors put at "a 5–6 percent reduction in total weekly study time". Even losing all of homework's benefit would, on John Hattie's [*Visible Learning*](https://corwinvisiblelearningsolutions.sagepub.com/support/solutions/articles/7000090392-how-important-is-homework-in-the-visible-learning-research-and-is-there-a-difference-between-primary-) figures, cost less than half a drop of that size.
 
-So something else is probably inflating the number. There are two candidates.
+So something else is probably inflating the number.
 
-## Problem 1: students chose when to start
+## Students chose when to start
 
 If a coin had decided which students used AI, any gap between the groups would be AI's doing. Here, students chose for themselves, and chose when.
 
@@ -46,13 +46,7 @@ What it can't cancel is something that changed in the same month. And the likely
 
 Each is a [confounder](https://causalblocks.com/learn/confounding/): a third thing that causes both AI use and falling scores. None is in the data.
 
-## Problem 2: the start month was remembered afterwards
-
-The chart is lined up on the month each student says they started. That comes from one survey, taken long after the fact and after their grades were known. Teachers asked students to check their AI app's registration date, but the authors can't see whether anyone did.
-
-![Causal map: Real AI use, not measured, points to Reported start month. Falling grades also point to Reported start month, labelled "anchors the memory". The arrow from real AI use to falling grades is dashed.](../../assets/uploads/2026/12/ai-penalty-3-recalled-date.png)
-
-If students whose marks slipped remember that time as when they started AI, the chart would show exactly this pattern: flat until the reported month, then a drop.
+There's also a flagrant problem with the timeline itself. The chart is lined up on the month each student says they started, recalled in a single survey up to three years later, after their grades were known. If students whose marks slipped remember that time as when they started AI, the chart would show exactly this pattern: flat until the reported month, then a drop.
 
 ## A better claim
 
