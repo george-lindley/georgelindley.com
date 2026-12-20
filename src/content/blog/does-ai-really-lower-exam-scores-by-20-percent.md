@@ -104,12 +104,6 @@ If the problem is AI replacing the work, the answer isn't banning AI. It's:
 
 Not "use AI and become dumber". Use AI to skip the practice, and you miss what the practice was for.
 
-## What would settle it
-
--   **A lottery.** Randomise who gets AI, or who is encouraged to use it, as Bastani's team did.
--   **Real start dates.** App registration dates from the platforms, in place of what students remember.
--   **Outside marking.** The same before-and-after comparison on exams set and marked outside the school.
--   **Ask how, not just whether.** Ask students what they actually use AI for, or look at what they type into it, so copying can be told apart from asking for an explanation.
 
 * * *
 
