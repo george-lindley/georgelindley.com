@@ -95,7 +95,7 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
   .meta { margin: 0; }
   .live { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
   .banner :global(picture) { display: contents; }
-  .banner.drawn { aspect-ratio: auto; padding-block: 2rem; }
+  .banner.drawn { aspect-ratio: auto; padding-block: 1rem; }
   .banner.drawn :global(svg) { height: auto; }
   @media (max-width: 40rem) {
     .banner { aspect-ratio: 16 / 7; }

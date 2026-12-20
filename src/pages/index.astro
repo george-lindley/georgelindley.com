@@ -53,7 +53,7 @@ import { profile, about } from '../data/profile';
   }
   .art { grid-area: 2 / 1; position: relative; }
   /* Absolute, so the graph takes the intro's height rather than adding to it. */
-  .art :global(svg) { position: absolute; inset: var(--edge) 1.5rem; width: calc(100% - 3rem); height: calc(100% - 2 * var(--edge)); max-width: 420px; /* its own size, shared with the blog's diagrams */ margin-inline: auto; }
+  .art :global(svg) { position: absolute; inset: var(--edge) 1.5rem; width: calc(100% - 3rem); height: calc(100% - 2 * var(--edge)); max-width: 420px; /* its own size: one unit is one pixel */ margin-inline: auto; }
   .intro { grid-area: 2 / 2; max-width: 44rem; padding: var(--edge) var(--gutter); }
   /* Pull the line box up by its leading so the capitals, not the box, sit on the top line. */
   h1 { font-size: var(--step-4); line-height: 1.1; margin: -0.17em 0 1.5rem; letter-spacing: -0.01em; }

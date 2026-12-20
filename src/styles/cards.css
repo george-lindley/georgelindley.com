@@ -1,7 +1,9 @@
-/* The panel a drawing sits in. The drawing shows at its own size (520px across, every node and label the same on
-   every page) and only shrinks when the panel is narrower than that, on phones. */
+/* The panel a drawing sits in. The drawing scales with the panel, so it is small on a card and grows when the card
+   opens into its post's banner. The share of the width it takes leaves some air around it; phones need all of it. */
 .drawn { display: grid; place-items: center; background: radial-gradient(circle, #dddad4 1.2px, transparent 1.4px) 0 0 / 20px 20px, #f8f7f5; }
-.drawn > svg { max-width: 520px; }
+.drawn > svg { max-width: 86%; }
+.banner.drawn > svg { max-width: 75%; }
+@media (max-width: 40rem) { .drawn > svg, .banner.drawn > svg { max-width: 100%; } }
 
 /* Drawn blog cards and banners (markup from lib/cards.ts): the arrows draw in, then the verdict lands.
    The nodes don't animate, so the picture stays whole while a card grows into its post's banner. */

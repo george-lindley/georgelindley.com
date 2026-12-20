@@ -35,7 +35,8 @@ ICONS = {
     "signpost": '<path d="M0 -14 V14"/><path d="M0 -11 H11 L15 -7 L11 -3 H0 Z" fill="#5fcfc0"/><path d="M0 0 H-11 L-15 4 L-11 8 H0 Z" fill="#a98cf0"/>',
 }
 
-# The sizes every diagram shares (homepage, cards, banners). One unit is one screen pixel: the site shows all of them 1:1.
+# The sizes every diagram shares (homepage, cards, banners). The homepage shows them 1:1, in pixels;
+# cards and banners scale the whole drawing to fit (styles/cards.css).
 R = 35                                              # node radius
 LABEL = 15                                          # body text size
 CLAIM, LINK = ("#E8944A", 2), ("#a9a6a0", 1.25)     # colour, line width
