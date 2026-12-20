@@ -16,17 +16,17 @@ interface Props {
   viewBox: string;
   preserveAspectRatio?: string;
   class?: string;
-  transitionName?: string;
+  /** The page this picture belongs to, if it can grow between pages (lib/morph.js). */
+  morph?: string;
 }
-const { nodes, edges, path, controls = {}, title, viewBox, preserveAspectRatio, class: className, transitionName } = Astro.props;
+const { nodes, edges, path, controls = {}, title, viewBox, preserveAspectRatio, class: className, morph } = Astro.props;
 
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 const hot = new Set(path);
 const onPath = (from: string, to: string) => path.some((id, i) => id === from && path[i + 1] === to);
 const lines = edges.map(([from, to], i) => ({ ...clip(byId[from], byId[to], controls[`${from}>${to}`]), hot: onPath(from, to), i }));
-const style = transitionName ? `view-transition-name: ${transitionName}; view-transition-class: morph` : undefined;
 ---
-<svg class:list={['graph', className]} viewBox={viewBox} preserveAspectRatio={preserveAspectRatio} role="img" aria-label={title} style={style}>
+<svg class:list={['graph', className]} viewBox={viewBox} preserveAspectRatio={preserveAspectRatio} role="img" aria-label={title} data-morph={morph}>
   {lines.map((l) => (
     <g class:list={['edge', { hot: l.hot }]} style={`--i:${l.i}`}>
       <path class="stroke" d={`M${l.x1} ${l.y1}Q${l.cx} ${l.cy} ${l.x2} ${l.y2}`} pathLength="1" />

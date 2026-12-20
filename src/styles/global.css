@@ -86,7 +86,7 @@ a:hover { text-decoration-color: var(--accent); }
 .meta { color: var(--muted); font-size: var(--step--1); }
 
 /* ---------------------------------------------------------------------------
-   Page transitions (cross-document View Transitions, no JS)
+   Page transitions (cross-document View Transitions; lib/morph.js pairs a card with its banner)
    Browsers without support simply navigate normally.
    --------------------------------------------------------------------------- */
 @view-transition { navigation: auto; }
@@ -102,12 +102,8 @@ a:hover { text-decoration-color: var(--accent); }
 @keyframes vt-out { to { opacity: 0; transform: translateX(-2rem); } }
 @keyframes vt-in { from { opacity: 0; transform: translateX(3rem); } }
 
-/* Card image -> page hero morph (names are set inline per item) */
-::view-transition-group(*.morph) { animation-duration: 450ms; animation-timing-function: var(--ease); }
-/* A named picture is lifted out of the content snapshot. With no partner on the other page there is nothing to
-   morph into (:only-child), so it moves with the content instead of standing still while the page slides. */
-::view-transition-old(*.morph):only-child { animation: 180ms ease-in both vt-out; }
-::view-transition-new(*.morph):only-child { animation: 420ms var(--ease) 60ms both vt-in; }
+/* Card picture -> page banner. Only the picture being opened is ever named (lib/morph.js); the rest slide with the page. */
+::view-transition-group(morph) { animation-duration: 450ms; animation-timing-function: var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

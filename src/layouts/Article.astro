@@ -16,7 +16,6 @@ import type { Section } from '../data/site';
 interface Props {
   section: Section;
   seed: string;
-  transitionName: string;
   title: string;
   description: string;
   pubDate: Date;
@@ -31,7 +30,9 @@ interface Props {
   link?: string;
   back: { href: string; label: string };
 }
-const { section, seed, transitionName, title, description, pubDate, updated, categories, cover, banner, graph, minutes, link, back } = Astro.props;
+const { section, seed, title, description, pubDate, updated, categories, cover, banner, graph, minutes, link, back } = Astro.props;
+// This page's own address: pairs the banner with its card on other pages (lib/morph.js).
+const morph = Astro.url.pathname;
 const ogImage = cover
   ? (await getImage({ src: cover, width: 1200, format: 'jpg' })).src
   : `/og/${section === 'blog' ? 'blog' : 'project'}/${seed}.png`; // generated at build, see pages/og/
@@ -43,16 +44,16 @@ const phoneCover = banner && cover ? (await getImage({ src: cover, width: 800 })
 <Base title={title} description={description} section={section} image={ogImage} type="article" footerSignup={section !== 'blog'}>
   <article>
     {drawn
-      ? <div class="banner drawn" style={`view-transition-name:${transitionName}; view-transition-class: morph`} set:html={drawn} />
+      ? <div class="banner drawn" data-morph={morph} set:html={drawn} />
       : <div class="banner">
       {cover
         ? <picture>
             {phoneCover && <source media="(max-width: 40rem)" srcset={phoneCover} />}
-            <Image src={banner ?? cover} alt="" widths={[800, 1200, 1800]} sizes="(max-width: 60rem) 100vw, 75vw" loading="eager" style={`view-transition-name:${transitionName}; view-transition-class: morph`} />
+            <Image src={banner ?? cover} alt="" widths={[800, 1200, 1800]} sizes="(max-width: 60rem) 100vw, 75vw" loading="eager" data-morph={morph} />
           </picture>
         : graph
-          ? <GraphCover {graph} width={1600} height={450} {transitionName} />
-          : <CausalMotif seed={seed} width={1600} height={450} transitionName={transitionName} />}
+          ? <GraphCover {graph} width={1600} height={450} {morph} />
+          : <CausalMotif seed={seed} width={1600} height={450} morph={morph} />}
     </div>}
     <div class="inner">
       <header>

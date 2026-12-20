@@ -9,10 +9,10 @@ interface Props {
   width?: number;
   height?: number;
   class?: string;
-  /** Optional view-transition-name so the cover can morph between pages. */
-  transitionName?: string;
+  /** The page this picture belongs to, if it can grow between pages (lib/morph.js). */
+  morph?: string;
 }
-const { seed, width = 800, height = 400, class: className, transitionName } = Astro.props;
+const { seed, width = 800, height = 400, class: className, morph } = Astro.props;
 
 const svg = motifSvg({
   seed,
@@ -22,7 +22,7 @@ const svg = motifSvg({
     class: ['motif', className].filter(Boolean).join(' '),
     role: 'img',
     'aria-label': 'Decorative causal graph',
-    style: transitionName ? `view-transition-name: ${transitionName}; view-transition-class: morph` : undefined,
+    'data-morph': morph,
   },
 });
 ---

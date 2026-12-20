@@ -20,7 +20,6 @@ const { Content } = await render(post);
 <Article
   section="blog"
   seed={post.id}
-  transitionName={`post-${post.id}`}
   {...post.data}
   minutes={readingMinutes(post.body)}
   back={{ href: '/blog/', label: 'All posts' }}

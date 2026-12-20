@@ -9,19 +9,19 @@ import { postUrl, formatDate, readingMinutes, type Post } from '../lib/content';
 interface Props { post: Post }
 const { post } = Astro.props;
 const { title, description, pubDate, cover, graph, draft } = post.data;
-const vt = `post-${post.id}`;
+const href = postUrl(post);
 const card = cardSvg(post.id);
 ---
 <article class="card">
-  <a class="graph-host" href={postUrl(post)}>
+  <a class="graph-host" href={href}>
     {card
-      ? <div class="media drawn" style={`view-transition-name:${vt}; view-transition-class: morph`} set:html={card} />
+      ? <div class="media drawn" data-morph={href} set:html={card} />
       : <div class="media">
       {cover
-        ? <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 50vw" style={`view-transition-name:${vt}; view-transition-class: morph`} />
+        ? <Image src={cover} alt="" widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 50vw" data-morph={href} />
         : graph
-          ? <GraphCover graph={graph} width={760} height={270} transitionName={vt} />
-          : <CausalMotif seed={post.id} width={800} height={320} transitionName={vt} />}
+          ? <GraphCover graph={graph} width={760} height={270} morph={href} />
+          : <CausalMotif seed={post.id} width={800} height={320} morph={href} />}
     </div>}
     <div class="body">
       <p class="meta">

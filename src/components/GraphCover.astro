@@ -9,9 +9,9 @@ interface Props {
   /** viewBox size. Labels are 13 units tall, so pick a width near the rendered pixel width. */
   width: number;
   height: number;
-  transitionName?: string;
+  morph?: string;
 }
-const { graph, width, height, transitionName } = Astro.props;
+const { graph, width, height, morph } = Astro.props;
 const { nodes, edges, controls } = layered(graph, width, height);
 ---
 <Graph
@@ -19,7 +19,7 @@ const { nodes, edges, controls } = layered(graph, width, height);
   {nodes} {edges} {controls} path={graph.path}
   title={`Causal graph: ${graph.path.join(' → ')}`}
   viewBox={`0 0 ${width} ${height}`}
-  {transitionName}
+  {morph}
 />
 
 <style>

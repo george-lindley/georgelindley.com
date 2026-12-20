@@ -14,7 +14,6 @@ const { Content } = await render(project);
 <Article
   section="portfolio"
   seed={project.id}
-  transitionName={`project-${project.id}`}
   {...project.data}
   back={{ href: '/portfolio/', label: 'All projects' }}
 >

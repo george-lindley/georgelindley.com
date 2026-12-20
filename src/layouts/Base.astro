@@ -4,6 +4,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Signup from '../components/Signup.astro';
 import { profile } from '../data/profile';
 import { goatcounter, googleSiteVerification, type Section } from '../data/site';
+import morph from '../lib/morph.js?raw';
 import '../styles/global.css';
 
 interface Props {
@@ -49,6 +50,7 @@ const speculation = JSON.stringify({
     <meta name="twitter:card" content="summary_large_image" />
 
     <Font cssVariable="--font-poppins" preload={[{ weight: 400, style: 'normal' }, { weight: 600, style: 'normal' }]} />
+    <script is:inline set:html={morph} />
     <script type="speculationrules" is:inline set:html={speculation} />
     {import.meta.env.PROD && goatcounter && (
       <script is:inline async data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />
