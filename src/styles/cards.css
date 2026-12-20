@@ -1,0 +1,17 @@
+/* Drawn blog cards and banners (markup from lib/cards.ts): the arrows draw in, then the verdict lands.
+   The nodes don't animate, so the picture stays whole while a card grows into its post's banner. */
+.link .reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: card-draw 0.7s var(--ease) forwards; animation-delay: calc(0.35s + var(--i) * 0.14s); }
+.link .head { opacity: 0; animation: card-fade 0.2s linear forwards; animation-delay: calc(0.95s + var(--i) * 0.14s); }
+.verdict { opacity: 0; transform-box: fill-box; transform-origin: center; animation: card-pop 0.4s var(--ease) 1.45s forwards; }
+
+/* Hovering a card replays it. Swapping to an identical keyframes name is what restarts a CSS animation. */
+.graph-host:hover .link .reveal { animation-name: card-redraw; animation-delay: calc(var(--i) * 0.1s); }
+.graph-host:hover .link .head { animation-name: card-refade; animation-delay: calc(0.6s + var(--i) * 0.1s); }
+.graph-host:hover .verdict { animation-name: card-repop; animation-delay: 0.95s; }
+
+@keyframes card-draw { to { stroke-dashoffset: 0; } }
+@keyframes card-redraw { to { stroke-dashoffset: 0; } }
+@keyframes card-fade { to { opacity: 1; } }
+@keyframes card-refade { to { opacity: 1; } }
+@keyframes card-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes card-repop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
