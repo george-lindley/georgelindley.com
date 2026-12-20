@@ -31,9 +31,12 @@ function animate(svg: string, id: string): string {
     });
 }
 
-/** The arrowhead as its own shape (same size and place as the SVG marker), so it can wait for its line to arrive. */
+/** One arrowhead size for every link, however thick its line (SVG markers would grow with the line). */
+const HEAD = 1.75;
+
+/** The arrowhead as its own shape, so it can wait for its line to arrive. Its tip sits where the file's marker put it. */
 function head(d: string, colour: string, width: string): string {
   const [px, py, x, y] = d.match(/-?[\d.]+/g)!.map(Number).slice(-4); // the point before the end, then the end
   const angle = (Math.atan2(y - py, x - px) * 180) / Math.PI;
-  return `<path class="head" d="M0 0 L8 4 L0 8 Z" fill="${colour}" transform="translate(${x} ${y}) rotate(${angle.toFixed(1)}) scale(${width}) translate(-6 -4)"/>`;
+  return `<path class="head" d="M0 0 L8 4 L0 8 Z" fill="${colour}" transform="translate(${x} ${y}) rotate(${angle.toFixed(1)}) scale(${HEAD}) translate(${((2 * Number(width)) / HEAD - 8).toFixed(2)} -4)"/>`;
 }
