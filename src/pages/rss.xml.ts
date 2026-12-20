@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
     title: `${profile.name}: Causal Claims in Education`,
-    description: 'Everyone has a theory about schools. I draw the arrows and check.',
+    description: "Everyone has a theory about schools. Let's test some!",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,
