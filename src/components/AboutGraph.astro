@@ -8,4 +8,12 @@ import svg from '../assets/about-graph.svg?raw';
 
 <style>
   :global(.about-graph) { width: 100%; height: 100%; max-height: 100%; }
+  /* On load the nodes pop in, then the arrows draw themselves (same timings as Graph.astro). `pathLength="1"` on each
+     line lets one dash cover it exactly; arrowheads are separate shapes, so they can wait for their line to arrive. */
+  :global(.about-graph .node) { opacity: 0; animation: pop 0.5s var(--ease) forwards; animation-delay: calc(var(--i) * 0.08s); transform-box: fill-box; transform-origin: center; }
+  :global(.about-graph .stroke) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s var(--ease) forwards; animation-delay: calc(0.35s + var(--i) * 0.14s); }
+  :global(.about-graph .head) { opacity: 0; animation: fade 0.2s linear forwards; animation-delay: calc(0.95s + var(--i) * 0.14s); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
 </style>
