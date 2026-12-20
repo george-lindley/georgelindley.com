@@ -22,7 +22,7 @@ The paper reports its 20% in the same units: 1.4 standard deviations. A student 
 
 So the two numbers can be compared, roughly. Effect sizes from different studies never line up perfectly: Hattie's come from many tests in many countries, this one from one county's exams. But the comparison is striking. If homework as a whole is worth 0.64, then even a student who got no benefit from homework at all would, on Hattie's numbers, lose about 0.64. In this paper's units that's about a 9% fall, not 20%.
 
-And these students didn't stop doing homework. They spent about a third less time on it. By the authors' own sum, that's 2.2 to 2.8 hours a week, "a 5–6 percent reduction in total weekly study time. This is small compared to the 20 percent reduction in exam scores."
+And these students didn't stop doing homework. They spent about a third less time on it: around 20 minutes less per assignment, or 2.2 to 2.8 hours a week. But they study 42 to 44 hours a week in all, 35 of them in class. So, by the authors' own sum, the cut is "a 5–6 percent reduction in total weekly study time. This is small compared to the 20 percent reduction in exam scores."
 
 A fall more than twice the size of homework's whole effect, from a small cut in study time, warrants a closer look.
 
@@ -88,6 +88,8 @@ So "use AI and become dumber" goes further than the study can. But there is a cl
 
 What changed when these students started AI is that they did less of their homework themselves: the time they spent on it fell by a third, while their homework scores went *up* 18%. AI was doing the work. The authors' own conclusion points the same way: the losses are "mostly driven by" the students who finish homework faster than any non-user could, and AI users who keep spending normal time on homework "achieve similar exam scores". (That split isn't a clean causal comparison either, as the authors say, but it fits.)
 
+So how can a few hours a week cost so much? The likely answer is that the minutes understate what was lost. The survey never asked students what they used AI *for*: copying answers, getting explanations or checking their work. It asked only when they started, which tools, which subjects and how many hours a week. But the homework data gives a strong hint. Students who finished in 20 to 50 minutes got very high homework marks and very low exam marks, a pattern the authors call "entirely consistent with homework outsourcing". The time that was left was probably spent copying, not thinking. And homework is unusually valuable time: practice, where you retrieve and apply an idea yourself, teaches more than the same time spent re-reading. Students who outsource their weekend homework probably outsource smaller tasks and classwork too. The thinking fell by far more than the time did.
+
 Put that together with Hattie, and the better claim is this: **using AI to do less homework makes students do worse, because doing less homework makes students do worse.** That's not new. Homework works because it's practice, and practice someone else does for you doesn't teach you anything.
 
 Two other results fit this reading. The entrance exams for high school and university, set and marked outside the school, anonymously and twice over, show a fall of 5 to 7%: in the range Hattie's numbers would predict for losing homework's benefit, and far from 20%. And a [randomised study by Bastani and colleagues (2025)](https://www.pnas.org/doi/10.1073/pnas.2422633122), which gave Turkish students an AI tool that hands out answers, by lottery, found lower scores on a maths exam taken without it: the same story, with no choice involved.
@@ -107,6 +109,7 @@ Not "use AI and become dumber". Use AI to skip the practice, and you miss what t
 -   **A lottery.** Randomise who gets AI, or who is encouraged to use it, as Bastani's team did.
 -   **Real start dates.** App registration dates from the platforms, in place of what students remember.
 -   **Outside marking.** The same before-and-after comparison on exams set and marked outside the school.
+-   **Ask how, not just whether.** Ask students what they actually use AI for, or look at what they type into it, so copying can be told apart from asking for an explanation.
 
 * * *
 
