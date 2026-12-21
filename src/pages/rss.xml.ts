@@ -6,8 +6,8 @@ import { profile } from '../data/profile';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: `${profile.name}: Causal Claims in Education`,
-    description: "Everyone has a theory about schools. Let's test some!",
+    title: `${profile.name}: Blog`,
+    description: "Causal claims about AI, education and work.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,
