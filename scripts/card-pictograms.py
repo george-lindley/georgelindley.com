@@ -13,7 +13,7 @@ from dag import CLAIM, GAP, GROUP, ICONS, LABEL, LINK, R, RING  # the shared pic
 CARDS = {
     "does-ai-really-lower-exam-scores-by-20-percent": {(320, 58): "power", (150, 158): "chat", (490, 158): "paper"},
     "why-native-english-speakers-dont-top-ielts": {(170, 60): "language", (470, 60): "cap", (320, 160): "funnel"},
-    "do-small-towns-really-provide-better-education-a-uk-detective-story": {(130, 126): "houses", (320, 126): "coin", (510, 126): "cap"},
+    "do-small-towns-really-provide-better-education-a-uk-detective-story": {(170, 100): "houses", (470, 100): "cap"},
 }
 
 NODE = re.compile(r'<g transform="translate\((\d+) (\d+)\)"><circle r="\d+"[^>]*stroke="(#\w+)"[^>]*/><g [^>]*fill="none"[^>]*>.*?</g></g>')
