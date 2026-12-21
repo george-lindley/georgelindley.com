@@ -5,8 +5,7 @@
 import math, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-from importlib import import_module
-pics = import_module("card-pictograms")
+import dag as pics
 R, LABEL, CLAIM, LINK, RING, GAP = pics.R, pics.LABEL, pics.CLAIM, pics.LINK, pics.RING, pics.GAP
 
 W, H = 420, 740

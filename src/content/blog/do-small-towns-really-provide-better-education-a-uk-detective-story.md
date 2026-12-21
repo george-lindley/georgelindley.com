@@ -44,7 +44,7 @@ What comes along with size, in post-industrial England, is deprivation. 32% of s
 
 Small towns win - on average they achieve better education attainment. Education attainment here is a composite index taking into account the same children's key stage exam results through the ages of 11 to their degree programs (if they went to university) As noted, there are multiple reasons that explain factors that are related to the high-performing towns - correlations between town characteristics and education attainment.
 
-![Causal graph with a single arrow from Town size (treatment) to Education score (outcome): the model implied by comparing averages.](../../assets/uploads/2026/09/dag-ons-size-alone.png)
+![Causal diagram with a single arrow from Town size (the treatment) to Education score (the outcome): the model implied by comparing averages.](../../assets/uploads/2026/09/dag-ons-size-alone.png)
 
 *The graph the correlation implicitly assumes: nothing else matters.*
 
@@ -62,7 +62,7 @@ Do that here (region, deprivation, coastal, university, adult qualifications, al
 
 That rule is not merely incomplete. It is wrong in two separate ways, and the second one is genuinely alarming.
 
-![Causal graph treating Region, Deprivation, University, Coastal and Adult degrees all as confounders, each with arrows into both Town size and Education score.](../../assets/uploads/2026/09/dag-control-for-everything.png)
+![Causal diagram treating Region, Deprivation, University, Coastal and Adult degrees all as confounders, each with arrows into both Town size and Education score. The arrow from Town size to Education score is labelled +0.59.](../../assets/uploads/2026/09/dag-control-for-everything.png)
 
 *What 'control for everything' assumes: every variable is a background cause.*
 
@@ -123,7 +123,7 @@ For the towns, the graph I would defend is short. Region shapes both town size a
 -   The **total effect** of being a large rather than a small town is **−1.28 points**. Adjust for region, and nothing else. This is the honest version of the ONS comparison.
 -   That total splits in two. **−1.99 points flow through deprivation.** The **direct effect**, the answer to "what if every town were equally deprived?", is **+0.70 points**, in favour of large towns.
 
-![Causal graph of the deprivation story: Region affects Town size and Deprivation; Town size affects Education score directly and through Deprivation, the mediator; Coastal affects Deprivation.](../../assets/uploads/2026/09/dag-deprivation-story.png)
+![Causal diagram of the deprivation story: Region, a confounder, affects Town size and Deprivation; Town size affects Education score directly and through Deprivation, the mediator; Coastal affects Deprivation.](../../assets/uploads/2026/09/dag-deprivation-story.png)
 
 *Causation modelled correctly: 'the real story'*
 

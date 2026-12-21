@@ -22,7 +22,7 @@ The data only contains people who chose to sit IELTS. A German speaker usually t
 
 A causal graph shows the problem:
 
-![Causal graph: Native English and Education both point into "Sits IELTS", which is marked as a collider. A visa rule also points into Sits IELTS. Native English and Education both point to IELTS score. Education and Visa rule are faded, meaning they are not measured in the data.](../../assets/uploads/2026/10/ielts-dag-selection.png)
+![Causal diagram: Native English (the treatment) and Education both point to IELTS score (the outcome) and to "Who sits the test", the collider. A visa rule also points to Who sits the test. Education and the visa rule are not measured. A dashed, crossed-out line between Native English and Education marks the link that appears only among test takers.](../../assets/uploads/2026/10/ielts-dag-selection.png)
 
 "Sits IELTS" is a **collider**: both being a native speaker and being highly educated lead people to the test. Looking only at people who sat it creates a link that doesn't exist in the wider population. Among test takers, non-native speakers are disproportionately the ambitious and well-educated, while native speakers are often there because they were made to be.
 

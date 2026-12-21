@@ -44,7 +44,7 @@ What it can't cancel is something that changed in the same month. And the likely
 
 Each is a [confounder](https://causalblocks.com/learn/confounding/): a third thing that causes both AI use and falling scores. None is in the data.
 
-![Causal map: "Switching off", not measured, points to both "Starts AI this month" and "Exam score falls". The arrow from starting AI to the fall is dashed: it's the claim in question.](../../assets/uploads/2026/12/ai-penalty-2-same-month.png)
+![Causal diagram: "Switching off", a confounder that is not measured, points to both AI use (the treatment) and exam score (the outcome). The arrow from AI use to exam score is dashed and labelled "−20%?": it's the claim in question.](../../assets/uploads/2026/12/ai-penalty-2-same-month.png)
 
 There's also a more basic problem with the timeline itself. The chart is lined up on the month each student says they started, recalled in a single survey in June 2025, as much as two years and eight months later, after their grades were known. If students whose marks slipped remember that time as when they started AI, the chart would show exactly this pattern: flat until the reported month, then a drop.
 
@@ -57,6 +57,8 @@ According to the authors, students who started AI and kept spending normal time 
 Two other results point the same way. Entrance exams marked outside the school show a smaller fall of 5 to 7%, a size that lost homework could plausibly explain. And a [randomised study (Bastani et al., 2025)](https://www.pnas.org/doi/10.1073/pnas.2422633122) gave students an answer-giving AI tool by lottery, with no choice involved, and found lower maths scores.
 
 So the better claim is: **using AI to skip homework makes students do worse, because skipping homework makes students do worse.**
+
+![Causal diagram: AI use (the treatment) lowers homework practice (the mediator), which lowers exam score (the outcome). A dashed, crossed-out curve from AI use straight to exam score marks the direct effect the data doesn't support.](../../assets/uploads/2026/12/ai-penalty-3-homework.png)
 
 ## What schools should take from it
 
