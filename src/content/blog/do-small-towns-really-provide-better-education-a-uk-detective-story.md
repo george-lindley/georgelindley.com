@@ -162,7 +162,7 @@ Identical dataset. Identical correlation. Opposite implications. The only thing 
 
 I would not have known to ask which one I had. That is what I mean when I say causality belongs in the curriculum: not as an advanced elective for people who have finished the real material, but as the thing that decides whether the real material answers the question you were hired to answer.
 
-**You can try all three readings yourself at [causalblocks.com](https://causalblocks.com/):** draw the graph, and watch the estimate change as the arrows do.
+**You can try all three readings yourself at [causalblocks.com](https://causalblocks.com/level/towns/?open=X2):** draw the graph, and watch the estimate change as the arrows do.
 
 * * *
 
