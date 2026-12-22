@@ -11,8 +11,8 @@ from dag import CLAIM, GAP, GROUP, ICONS, LABEL, LINK, R, RING  # the shared pic
 
 # Which pictogram sits at which node, per card (node centres from the card's translate()).
 CARDS = {
-    "does-ai-really-lower-exam-scores-by-20-percent": {(320, 58): "power", (150, 158): "chat", (490, 158): "paper"},
-    "why-native-english-speakers-dont-top-ielts": {(170, 60): "language", (470, 60): "cap", (320, 160): "funnel"},
+    "does-ai-really-lower-exam-scores-by-20-percent": {(170, 100): "chat", (470, 100): "paper"},
+    "why-native-english-speakers-dont-top-ielts": {(170, 100): "language", (470, 100): "paper"},
     "do-small-towns-really-provide-better-education-a-uk-detective-story": {(170, 100): "houses", (470, 100): "cap"},
 }
 
